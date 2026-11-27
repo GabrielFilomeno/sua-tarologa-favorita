@@ -1,12 +1,47 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, user-scalable=no"
     />
-    <title>Sua Taróloga Favorita - Taróloga Pandora Bortolin</title>
+
+    <!-- Escolhe o idioma antes de mostrar a página (navegador ou escolha salva) -->
+    <script>
+      (function () {
+        var lang;
+        try {
+          lang = localStorage.getItem("lang");
+        } catch (e) {}
+        if (lang !== "pt" && lang !== "en") {
+          var browser =
+            (navigator.languages && navigator.languages[0]) ||
+            navigator.language ||
+            "pt";
+          lang = /^pt\b/i.test(browser) ? "pt" : "en";
+        }
+        var root = document.documentElement;
+        root.setAttribute("data-lang", lang);
+        if (lang === "en") {
+          root.lang = "en";
+          root.classList.add("i18n-pending");
+          // Segurança: mostra a página mesmo se a tradução não carregar
+          setTimeout(function () {
+            root.classList.remove("i18n-pending");
+          }, 2000);
+        }
+      })();
+    </script>
+
+    <title data-i18n="meta.title.index">
+      Sua Taróloga Favorita - Taróloga Pandora Bortolin
+    </title>
+    <meta
+      name="description"
+      content="Guie o seu coração através das cartas. Descubra os caminhos que se abrem para você com leituras de tarô cheias de clareza, acolhimento e intuição."
+      data-i18n-attr="content:meta.desc.index"
+    />
 
     <!-- Favicon -->
     <link rel="icon" href="./images/favicon.png" type="image/png" />
@@ -69,37 +104,68 @@
           ></span>
           <span>Sua Taróloga Favorita</span>
         </a>
-        <button
-          type="button"
-          class="menu-icon"
-          id="mobile-menu"
-          aria-label="Abrir menu"
-          aria-expanded="false"
-        >
-          <i class="fas fa-bars"></i>
-        </button>
-        <ul class="nav-menu" id="nav-menu-list">
-          <li class="nav-item">
-            <a href="#sobre" class="nav-link"
-              ><i class="fas fa-feather-pointed"></i> Sobre</a
+        <div class="nav-right">
+          <ul class="nav-menu" id="nav-menu-list">
+            <li class="nav-item">
+              <a href="#sobre" class="nav-link"
+                ><i class="fas fa-feather-pointed"></i>
+                <span data-i18n="nav.about">Sobre</span></a
+              >
+            </li>
+            <li class="nav-item">
+              <a href="services.html" class="nav-link"
+                ><i class="fas fa-layer-group"></i>
+                <span data-i18n="nav.readings">Leituras</span></a
+              >
+            </li>
+            <li class="nav-item">
+              <a href="#faq" class="nav-link"
+                ><i class="fas fa-circle-question"></i>
+                <span data-i18n="nav.faq">FAQ</span></a
+              >
+            </li>
+            <li class="nav-item">
+              <a href="#consultas" class="nav-link nav-cta"
+                ><i class="fas fa-comments"></i>
+                <span data-i18n="nav.book">Agendar Consulta</span></a
+              >
+            </li>
+          </ul>
+          <div
+            class="lang-switch"
+            role="group"
+            aria-label="Idioma"
+            data-i18n-attr="aria-label:nav.language"
+          >
+            <button
+              type="button"
+              class="lang-option"
+              data-lang-option="pt"
+              lang="pt-BR"
+              aria-label="Português"
             >
-          </li>
-          <li class="nav-item">
-            <a href="services.html" class="nav-link"
-              ><i class="fas fa-layer-group"></i> Leituras</a
+              PT
+            </button>
+            <button
+              type="button"
+              class="lang-option"
+              data-lang-option="en"
+              lang="en"
+              aria-label="English"
             >
-          </li>
-          <li class="nav-item">
-            <a href="#faq" class="nav-link"
-              ><i class="fas fa-circle-question"></i> FAQ</a
-            >
-          </li>
-          <li class="nav-item">
-            <a href="#consultas" class="nav-link nav-cta"
-              ><i class="fas fa-comments"></i> Agendar Consulta</a
-            >
-          </li>
-        </ul>
+              EN
+            </button>
+          </div>
+          <button
+            type="button"
+            class="menu-icon"
+            id="mobile-menu"
+            aria-label="Abrir menu"
+            aria-expanded="false"
+          >
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
       </div>
     </nav>
 
@@ -109,22 +175,26 @@
           <img
             src="./images/logo.jpg"
             alt="Emblema Sua Taróloga Favorita"
+            data-i18n-attr="alt:hero.logoAlt"
             class="hero-avatar"
           />
         </div>
         <span class="hero-eyebrow"
-          ><i class="fas fa-moon"></i> Oráculo &amp; Autoconhecimento</span
+          ><i class="fas fa-moon"></i>
+          <span data-i18n="hero.eyebrow">Oráculo &amp; Autoconhecimento</span></span
         >
-        <h1>Taróloga Pandora Bortolin</h1>
+        <h1 data-i18n="hero.title">Taróloga Pandora Bortolin</h1>
         <div class="hero-divider" aria-hidden="true"><span>✦</span></div>
-        <p class="slogan">"Guie o seu coração através das cartas"</p>
+        <p class="slogan" data-i18n="hero.slogan">
+          "Guie o seu coração através das cartas"
+        </p>
       </div>
     </header>
 
     <main>
       <section id="consultas" class="card hidden">
-        <h2>Agende sua Consulta</h2>
-        <p>
+        <h2 data-i18n="book.title">Agende sua Consulta</h2>
+        <p data-i18n="book.text">
           As leituras são feitas de forma online, com toda a atenção e
           privacidade que você merece. Agende sua consulta através do WhatsApp,
           mas sinta-se à vontade para conhecer minhas outras redes!
@@ -132,6 +202,7 @@
         <div class="contact-links">
           <a
             href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20uma%20consulta!"
+            data-i18n-wa="book"
             target="_blank"
             class="contact-button whatsapp"
           >
@@ -152,49 +223,62 @@
             <i class="fab fa-tiktok"></i> TikTok
           </a>
         </div>
-        <div class="payment-banner" role="note" aria-label="Formas de pagamento">
+        <div
+          class="payment-banner"
+          role="note"
+          aria-label="Formas de pagamento"
+          data-i18n-attr="aria-label:payment.label"
+        >
           <span class="payment-banner-title"
-            ><i class="fas fa-wallet"></i> Formas de pagamento:</span
+            ><i class="fas fa-wallet"></i>
+            <span data-i18n="payment.title">Formas de pagamento:</span></span
           >
           <div class="payment-methods">
             <span class="payment-badge"
-              ><i class="fas fa-qrcode"></i> Nacional: <strong>Pix</strong></span
+              ><i class="fas fa-qrcode"></i>
+              <span data-i18n="payment.national"
+                >Nacional: <strong>Pix</strong></span
+              ></span
             >
             <span class="payment-badge"
-              ><i class="fas fa-globe"></i> Internacional:
-              <strong>Wise e Revolut</strong></span
+              ><i class="fas fa-globe"></i>
+              <span data-i18n="payment.international"
+                >Internacional: <strong>Wise e Revolut</strong></span
+              ></span
             >
           </div>
         </div>
       </section>
 
       <section id="sobre" class="card hidden">
-        <h2>Sobre o Oráculo</h2>
-        <p>
+        <h2 data-i18n="about.title">Sobre o Oráculo</h2>
+        <p data-i18n="about.p1">
           Bem-vindo ao meu universo de Tarô! Aqui, cada carta é um portal para o
           autoconhecimento, para guiar o seu coração com leveza, sabedoria e
           sensibilidade. Meu trabalho é ser a ponte entre você e as energias do
           universo, trazendo mensagens com clareza, direcionamento e acolhimento
           para a sua jornada.
         </p>
-        <p>
+        <p data-i18n="about.p2">
           Com carinho e intuição, vamos desvendar os caminhos que se abrem para
           você.
         </p>
         <div class="cta-container">
-          <a href="services.html" class="button-secondary"
+          <a href="services.html" class="button-secondary" data-i18n="about.cta"
             >Conheça os Tipos de Leitura</a
           >
         </div>
       </section>
 
       <section id="faq" class="card hidden">
-        <h2>Perguntas Frequentes</h2>
+        <h2 data-i18n="faq.title">Perguntas Frequentes</h2>
 
         <div class="faq-item">
           <details>
-            <summary>Como funciona uma consulta de tarô online?</summary>
-            <p>
+            <summary data-i18n="faq.q1">
+              Como funciona uma consulta de tarô online?
+            </summary>
+            <p data-i18n="faq.a1">
               As consultas são realizadas por mensagens de áudio ou texto em um
               ambiente seguro e confidencial. Eu me conecto com sua energia,
               embaralho as cartas e te explico cada uma das interpretações. E
@@ -206,8 +290,10 @@
 
         <div class="faq-item">
           <details>
-            <summary>Preciso ter uma pergunta específica?</summary>
-            <p>
+            <summary data-i18n="faq.q2">
+              Preciso ter uma pergunta específica?
+            </summary>
+            <p data-i18n="faq.a2">
               Não necessariamente. Ofereço diferentes formatos para se adequar à
               sua necessidade: você pode escolher entre tiragens temáticas
               (Amor, Carreira, Família, etc), fazer perguntas avulsas para
@@ -216,7 +302,10 @@
               que mais ressoa com você no momento.
             </p>
             <div class="cta-container">
-              <a href="services.html" class="button-secondary"
+              <a
+                href="services.html"
+                class="button-secondary"
+                data-i18n="faq.cta2"
                 >Ver Opções de Leitura</a
               >
             </div>
@@ -225,8 +314,8 @@
 
         <div class="faq-item">
           <details>
-            <summary>O tarô prevê o futuro?</summary>
-            <p>
+            <summary data-i18n="faq.q3">O tarô prevê o futuro?</summary>
+            <p data-i18n="faq.a3">
               O tarô é um guia, não uma sentença. Ele mostra tendências,
               possibilidades e conselhos com base na sua energia e atitudes no
               presente. O futuro está sempre em construção e em suas mãos; o
@@ -237,8 +326,10 @@
 
         <div class="faq-item">
           <details>
-            <summary>É necessário marcar horário com antecedência?</summary>
-            <p>
+            <summary data-i18n="faq.q4">
+              É necessário marcar horário com antecedência?
+            </summary>
+            <p data-i18n="faq.a4">
               Meus atendimentos são realizados por ordem de chegada, então não é
               necessário agendar com antecedência. Lembrando que realizo
               atendimentos de segunda a sexta das 09:00 às 18:00.
@@ -248,8 +339,10 @@
 
         <div class="faq-item">
           <details>
-            <summary>Quais são os horários de atendimento?</summary>
-            <p>
+            <summary data-i18n="faq.q5">
+              Quais são os horários de atendimento?
+            </summary>
+            <p data-i18n="faq.a5">
               De segunda a sexta das 09:00 às 18:00. Para mais informações entre
               em contato via WhatsApp.
             </p>
@@ -258,8 +351,10 @@
 
         <div class="faq-item">
           <details>
-            <summary>Quais são as formas de pagamento?</summary>
-            <p>
+            <summary data-i18n="faq.q6">
+              Quais são as formas de pagamento?
+            </summary>
+            <p data-i18n="faq.a6">
               Para pagamentos nacionais (Brasil), o pagamento é feito via
               <strong>Pix</strong>. Para atendimentos internacionais, aceito
               pagamentos via <strong>Wise</strong> ou <strong>Revolut</strong>.
@@ -271,8 +366,8 @@
       </section>
 
       <section id="depoimentos" class="card hidden">
-        <h2>O que as clientinhas dizem</h2>
-        <p class="section-subtitle">
+        <h2 data-i18n="testimonials.title">O que as clientinhas dizem</h2>
+        <p class="section-subtitle" data-i18n="testimonials.subtitle">
           <i class="fas fa-magnifying-glass-plus"></i> Toque em qualquer
           depoimento para ampliar
         </p>
@@ -282,36 +377,121 @@
               <img
                 src="./images/feedbacks/feedback1.png"
                 alt="Feedback de cliente 1"
+                data-i18n-attr="alt:testimonials.alt1"
                 class="clickable-image"
               />
             </blockquote>
+            <!-- Tradução exibida apenas na versão em inglês -->
+            <div class="testimonial-translation" data-lang-only="en" lang="en">
+              <span class="translation-label"
+                ><i class="fas fa-language"></i> Translated from Portuguese</span
+              >
+              <p>
+                A client who has been with me since January 2024. She usually
+                books 1 hour of open questions. During her readings she can ask
+                about love, work, finances and even about moving house. This is
+                the feedback she left:
+              </p>
+              <div class="translation-chat">
+                <p>“Girl, you're amazing, you know”</p>
+                <p>
+                  “Pandora, if you were a fraud, you'd stop being one after this
+                  trip. EVERYTHING, EVERYTHING you said before I traveled
+                  HAPPENED. Everything you said I shouldn't do so it wouldn't
+                  happen. It was so clear. When things were happening and started
+                  to flow, I was like: 🤯🤯🤯🤯 wow, Pandoraaaa, spot on. And
+                  today, after the trip, everything you're saying is exactly
+                  thaaaaat. I'm just 🤯🤯🤯🤯 SPEECHLESS!”
+                </p>
+              </div>
+            </div>
           </div>
           <div class="testimonial-item">
             <blockquote>
               <img
                 src="./images/feedbacks/feedback2.png"
                 alt="Feedback de cliente 2"
+                data-i18n-attr="alt:testimonials.alt2"
                 class="clickable-image"
               />
             </blockquote>
+            <div class="testimonial-translation" data-lang-only="en" lang="en">
+              <span class="translation-label"
+                ><i class="fas fa-language"></i> Translated from Portuguese</span
+              >
+              <p>
+                A client who has been with me since October 2022. The reading
+                was about how she should act in a conflict with a certain person.
+                The tarot showed the best way to act, and also what that
+                person's likely actions would be. She was able to act calmly and
+                handle the situation well.
+              </p>
+              <div class="translation-chat">
+                <p>“Just stopping by to tell you”</p>
+                <p>“That the spread was spot on”</p>
+                <p class="translation-note">[sends a meme of a black cat]</p>
+              </div>
+            </div>
           </div>
           <div class="testimonial-item">
             <blockquote>
               <img
                 src="./images/feedbacks/feedback3.png"
                 alt="Feedback de cliente 3"
+                data-i18n-attr="alt:testimonials.alt3"
                 class="clickable-image"
               />
             </blockquote>
+            <div class="testimonial-translation" data-lang-only="en" lang="en">
+              <span class="translation-label"
+                ><i class="fas fa-language"></i> Translated from Portuguese</span
+              >
+              <p>
+                A client who has been with me since August 2023. She found me
+                through the influencer Ju Olivati. This client usually explores
+                readings about love. In this reading she got an answer she was
+                really hoping would be positive, so the reading ended up being a
+                great encouragement.
+              </p>
+              <div class="translation-chat">
+                <p class="translation-note">[Pandora sends a voice message]</p>
+                <p>
+                  “Wow! That was everything I needed. You can't imagine how much
+                  it calmed me down... thank you so much, Pand... as always, your
+                  work is flawless and the reading was so enlightening!” 💜
+                </p>
+              </div>
+            </div>
           </div>
           <div class="testimonial-item">
             <blockquote>
               <img
                 src="./images/feedbacks/feedback4.png"
                 alt="Feedback de cliente 4"
+                data-i18n-attr="alt:testimonials.alt4"
                 class="clickable-image"
               />
             </blockquote>
+            <div class="testimonial-translation" data-lang-only="en" lang="en">
+              <span class="translation-label"
+                ><i class="fas fa-language"></i> Translated from Portuguese</span
+              >
+              <p>
+                A client who has been with me since November 2021. This reading
+                was to look into a move to another country she was planning. The
+                reading turned out to be very enlightening and even pointed out
+                attitudes she and her partner needed to take. They made the move
+                and today they are happy there.
+              </p>
+              <div class="translation-chat">
+                <p>“HAHAHAHA”</p>
+                <p>“Girl, you're perfect”</p>
+                <p>“Spot on in every reading ✨🥺”</p>
+                <p>“HAHAHA”</p>
+                <p>“I have to admit I was a bit uneasy”</p>
+                <p>“And worried about some things”</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -328,6 +508,7 @@
         <div class="footer-links">
           <a
             href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20uma%20consulta!"
+            data-i18n-wa="book"
             target="_blank"
             aria-label="WhatsApp"
             class="footer-social"
@@ -348,12 +529,15 @@
             ><i class="fab fa-tiktok"></i
           ></a>
         </div>
-        <p>
+        <p data-i18n="footer.copy">
           &copy; 2026 | Pandora Bortolin - Sua Taróloga Favorita. Todos os
           direitos reservados.
         </p>
       </div>
     </footer>
+
+    <!-- Tradução (precisa vir antes dos outros scripts) -->
+    <script src="./js/i18n.js"></script>
 
     <script>
       // Script para animar elementos no scroll
@@ -378,21 +562,33 @@
       const navList = document.getElementById("nav-menu-list");
       const menuIcon = menu.querySelector("i");
 
+      function updateMenuLabel() {
+        const isOpen = navList.classList.contains("active");
+        menu.setAttribute(
+          "aria-label",
+          isOpen
+            ? window.i18n.t("nav.menuClose", "Fechar menu")
+            : window.i18n.t("nav.menuOpen", "Abrir menu"),
+        );
+      }
+
       function toggleMobileMenu(forceClose = false) {
         const isOpen = forceClose
           ? false
           : !navList.classList.contains("active");
         navList.classList.toggle("active", isOpen);
         menu.setAttribute("aria-expanded", String(isOpen));
-        menu.setAttribute("aria-label", isOpen ? "Fechar menu" : "Abrir menu");
         menuIcon.classList.toggle("fa-bars", !isOpen);
         menuIcon.classList.toggle("fa-xmark", isOpen);
+        updateMenuLabel();
       }
 
       menu.addEventListener("click", () => toggleMobileMenu());
       navList.querySelectorAll(".nav-link").forEach((link) => {
         link.addEventListener("click", () => toggleMobileMenu(true));
       });
+      document.addEventListener("languagechange", updateMenuLabel);
+      updateMenuLabel();
 
       // Script para o Modal da Imagem
       const modal = document.getElementById("image-modal");
@@ -404,6 +600,7 @@
         img.addEventListener("click", function () {
           modal.style.display = "flex";
           modalImg.src = this.src;
+          modalImg.alt = this.alt;
         });
       });
 

@@ -1,9 +1,31 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Tipos de Leitura - Sua Taróloga Favorita</title>
+
+    <!-- Escolhe o idioma antes de mostrar a página (navegador ou escolha salva) -->
+    <script>
+        (function () {
+            var lang;
+            try { lang = localStorage.getItem('lang'); } catch (e) {}
+            if (lang !== 'pt' && lang !== 'en') {
+                var browser = (navigator.languages && navigator.languages[0]) || navigator.language || 'pt';
+                lang = /^pt\b/i.test(browser) ? 'pt' : 'en';
+            }
+            var root = document.documentElement;
+            root.setAttribute('data-lang', lang);
+            if (lang === 'en') {
+                root.lang = 'en';
+                root.classList.add('i18n-pending');
+                // Segurança: mostra a página mesmo se a tradução não carregar
+                setTimeout(function () { root.classList.remove('i18n-pending'); }, 2000);
+            }
+        })();
+    </script>
+
+    <title data-i18n="meta.title.services">Tipos de Leitura - Sua Taróloga Favorita</title>
+    <meta name="description" content="Conheça as opções de leitura: perguntas avulsas, consulta por tempo, e tiragens temáticas para amor, carreira e mais." data-i18n-attr="content:meta.desc.services">
 
     <!-- Favicon -->
     <link rel="icon" href="./images/favicon.png" type="image/png">
@@ -17,15 +39,15 @@
     <meta name="twitter:title" content="Tipos de Leitura - Sua Taróloga Favorita">
     <meta name="twitter:description" content="Conheça as opções de leitura: perguntas avulsas, consulta por tempo, e tiragens temáticas para amor, carreira e mais.">
     <meta name="twitter:image" content="https://suatarologafavorita.vercel.app/images/logo.jpg">
-    
+
     <!-- CSS -->
     <link rel="stylesheet" href="./style/style.css">
-    
+
     <!-- Fontes do Google -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-    
+
     <!-- Ícones (Font Awesome) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
 </head>
@@ -37,104 +59,110 @@
                 <span class="nav-brand-badge" aria-hidden="true"><i class="fas fa-wand-magic-sparkles"></i></span>
                 <span>Sua Taróloga Favorita</span>
             </a>
-            <button type="button" class="menu-icon" id="mobile-menu" aria-label="Abrir menu" aria-expanded="false">
-                <i class="fas fa-bars"></i>
-            </button>
-            <ul class="nav-menu" id="nav-menu-list">
-                <li class="nav-item"><a href="index.html#sobre" class="nav-link"><i class="fas fa-feather-pointed"></i> Sobre</a></li>
-                <li class="nav-item"><a href="services.html" class="nav-link active" aria-current="page"><i class="fas fa-layer-group"></i> Leituras</a></li>
-                <li class="nav-item"><a href="index.html#faq" class="nav-link"><i class="fas fa-circle-question"></i> FAQ</a></li>
-                <li class="nav-item"><a href="index.html#consultas" class="nav-link nav-cta"><i class="fas fa-comments"></i> Agendar Consulta</a></li>
-            </ul>
+            <div class="nav-right">
+                <ul class="nav-menu" id="nav-menu-list">
+                    <li class="nav-item"><a href="index.html#sobre" class="nav-link"><i class="fas fa-feather-pointed"></i> <span data-i18n="nav.about">Sobre</span></a></li>
+                    <li class="nav-item"><a href="services.html" class="nav-link active" aria-current="page"><i class="fas fa-layer-group"></i> <span data-i18n="nav.readings">Leituras</span></a></li>
+                    <li class="nav-item"><a href="index.html#faq" class="nav-link"><i class="fas fa-circle-question"></i> <span data-i18n="nav.faq">FAQ</span></a></li>
+                    <li class="nav-item"><a href="index.html#consultas" class="nav-link nav-cta"><i class="fas fa-comments"></i> <span data-i18n="nav.book">Agendar Consulta</span></a></li>
+                </ul>
+                <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-attr="aria-label:nav.language">
+                    <button type="button" class="lang-option" data-lang-option="pt" lang="pt-BR" aria-label="Português">PT</button>
+                    <button type="button" class="lang-option" data-lang-option="en" lang="en" aria-label="English">EN</button>
+                </div>
+                <button type="button" class="menu-icon" id="mobile-menu" aria-label="Abrir menu" aria-expanded="false">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
         </div>
     </nav>
 
     <header class="hero hero--compact">
         <div class="hero-content">
-            <span class="hero-eyebrow"><i class="fas fa-moon"></i> Catálogo de Tiragens</span>
-            <h1>Tipos de Leitura</h1>
+            <span class="hero-eyebrow"><i class="fas fa-moon"></i> <span data-i18n="services.eyebrow">Catálogo de Tiragens</span></span>
+            <h1 data-i18n="services.heroTitle">Tipos de Leitura</h1>
             <div class="hero-divider" aria-hidden="true"><span>✦</span></div>
-            <p class="slogan">"Descubra os caminhos que o oráculo revela para você"</p>
+            <p class="slogan" data-i18n="services.slogan">"Descubra os caminhos que o oráculo revela para você"</p>
         </div>
     </header>
 
     <main>
         <div class="back-to-home">
-            <a href="index.html" class="button-secondary"><i class="fas fa-arrow-left"></i> Voltar para o Início</a>
+            <a href="index.html" class="button-secondary"><i class="fas fa-arrow-left"></i> <span data-i18n="services.back">Voltar para o Início</span></a>
         </div>
         <section id="servicos" class="card hidden">
-            <h2>Opções De Consultas</h2>
-            <div class="payment-banner" role="note" aria-label="Formas de pagamento">
-                <span class="payment-banner-title"><i class="fas fa-wallet"></i> Formas de pagamento:</span>
+            <h2 data-i18n="services.title">Opções De Consultas</h2>
+            <div class="payment-banner" role="note" aria-label="Formas de pagamento" data-i18n-attr="aria-label:payment.label">
+                <span class="payment-banner-title"><i class="fas fa-wallet"></i> <span data-i18n="payment.title">Formas de pagamento:</span></span>
                 <div class="payment-methods">
-                    <span class="payment-badge"><i class="fas fa-qrcode"></i> Nacional: <strong>Pix</strong></span>
-                    <span class="payment-badge"><i class="fas fa-globe"></i> Internacional: <strong>Wise e Revolut</strong></span>
+                    <span class="payment-badge"><i class="fas fa-qrcode"></i> <span data-i18n="payment.national">Nacional: <strong>Pix</strong></span></span>
+                    <span class="payment-badge"><i class="fas fa-globe"></i> <span data-i18n="payment.international">Internacional: <strong>Wise e Revolut</strong></span></span>
                 </div>
             </div>
             <div class="services-container">
                 <!-- Card de Perguntas Avulsas -->
                 <div class="service-card">
-                    <img src="./images/catalogo/1.png" alt="Imagem representando uma pergunta avulsa">
-                    <h3>Perguntas Avulsas</h3>
-                    <p class="service-description">Tem uma dúvida específica e precisa de uma resposta rápida e direta? Esta opção é para você.</p>
-                        <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20fazer%20uma%20pergunta%20avulsa!" target="_blank" class="service-cta whatsapp-cta"><i class="fab fa-whatsapp"></i> Agendar Agora</a>
+                    <img src="./images/catalogo/1.png" alt="Imagem representando uma pergunta avulsa" data-i18n-attr="alt:services.single.alt">
+                    <h3 data-i18n="services.single.title">Perguntas Avulsas</h3>
+                    <p class="service-description" data-i18n="services.single.text">Tem uma dúvida específica e precisa de uma resposta rápida e direta? Esta opção é para você.</p>
+                    <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20fazer%20uma%20pergunta%20avulsa!" data-i18n-wa="single" target="_blank" class="service-cta whatsapp-cta"><i class="fab fa-whatsapp"></i> <span data-i18n="services.single.cta">Agendar Agora</span></a>
                 </div>
 
                 <!-- Card de Consulta por Tempo -->
                 <div class="service-card">
-                    <img src="./images/catalogo/1.png" alt="Imagem representando uma consulta por tempo">
-                    <h3>Consulta por Tempo</h3>
-                    <p class="service-description">Explore diversas áreas da sua vida sem se prender a um tema. Agende uma consulta por tempo e aborde qualquer assunto.</p>
-                    <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20a%20consulta%20por%20tempo!" target="_blank" class="service-cta whatsapp-cta"><i class="fab fa-whatsapp"></i> Saber Mais</a>
+                    <img src="./images/catalogo/1.png" alt="Imagem representando uma consulta por tempo" data-i18n-attr="alt:services.timed.alt">
+                    <h3 data-i18n="services.timed.title">Consulta por Tempo</h3>
+                    <p class="service-description" data-i18n="services.timed.text">Explore diversas áreas da sua vida sem se prender a um tema. Agende uma consulta por tempo e aborde qualquer assunto.</p>
+                    <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20a%20consulta%20por%20tempo!" data-i18n-wa="timed" target="_blank" class="service-cta whatsapp-cta"><i class="fab fa-whatsapp"></i> <span data-i18n="services.timed.cta">Saber Mais</span></a>
                 </div>
 
                 <!-- Card de Serviço 1 -->
                 <div class="service-card gallery-trigger" data-gallery-id="pessoal-modal" role="button" tabindex="0">
-                    <img src="./images/catalogo/1.png" alt="Imagem representando uma leitura de tarô pessoal">
-                    <h3>Sua Vida Pessoal</h3>
-                    <p class="service-description">Uma análise sobre sua vida pessoal. Ideal para um panorama geral e autoconhecimento.</p>
-                    <div class="service-cta"><i class="fas fa-images"></i> Ver Opções</div>
+                    <img src="./images/catalogo/1.png" alt="Imagem representando uma leitura de tarô pessoal" data-i18n-attr="alt:services.personal.alt">
+                    <h3 data-i18n="services.personal.title">Sua Vida Pessoal</h3>
+                    <p class="service-description" data-i18n="services.personal.text">Uma análise sobre sua vida pessoal. Ideal para um panorama geral e autoconhecimento.</p>
+                    <div class="service-cta"><i class="fas fa-images"></i> <span data-i18n="services.seeOptions">Ver Opções</span></div>
                 </div>
 
                 <!-- Card de Serviço 2 -->
                 <div class="service-card gallery-trigger" data-gallery-id="relacionamentos-modal" role="button" tabindex="0">
-                    <img src="./images/catalogo/1.png" alt="Imagem representando uma leitura de tarô sobre amor">
-                    <h3>Relacionamentos</h3>
-                    <p class="service-description">Focada em questões amorosas, para qualquer status de relacionamento romântico. Entenda a dinâmica, os desafios e os caminhos para a harmonia.</p>
-                    <div class="service-cta"><i class="fas fa-images"></i> Ver Opções</div>
+                    <img src="./images/catalogo/1.png" alt="Imagem representando uma leitura de tarô sobre amor" data-i18n-attr="alt:services.love.alt">
+                    <h3 data-i18n="services.love.title">Relacionamentos</h3>
+                    <p class="service-description" data-i18n="services.love.text">Focada em questões amorosas, para qualquer status de relacionamento romântico. Entenda a dinâmica, os desafios e os caminhos para a harmonia.</p>
+                    <div class="service-cta"><i class="fas fa-images"></i> <span data-i18n="services.seeOptions">Ver Opções</span></div>
                 </div>
 
                 <!-- Card de Serviço 3 -->
                 <div class="service-card gallery-trigger" data-gallery-id="decisao-modal" role="button" tabindex="0">
-                    <img src="./images/catalogo/1.png" alt="Imagem representando uma leitura sobre tomada de decisão">
-                    <h3>Tomada de Decisão</h3>
-                    <p class="service-description">Receba clareza e orientação para fazer escolhas importantes com mais confiança e segurança.</p>
-                    <div class="service-cta"><i class="fas fa-images"></i> Ver Opções</div>
+                    <img src="./images/catalogo/1.png" alt="Imagem representando uma leitura sobre tomada de decisão" data-i18n-attr="alt:services.decision.alt">
+                    <h3 data-i18n="services.decision.title">Tomada de Decisão</h3>
+                    <p class="service-description" data-i18n="services.decision.text">Receba clareza e orientação para fazer escolhas importantes com mais confiança e segurança.</p>
+                    <div class="service-cta"><i class="fas fa-images"></i> <span data-i18n="services.seeOptions">Ver Opções</span></div>
                 </div>
 
                 <!-- Card de Serviço 4 -->
                 <div class="service-card gallery-trigger" data-gallery-id="profissional-modal" role="button" tabindex="0">
-                    <img src="./images/catalogo/1.png" alt="Imagem representando uma leitura sobre carreira">
-                    <h3>Vida Profissional</h3>
-                    <p class="service-description">Explore caminhos de carreira, identifique oportunidades e supere desafios no seu ambiente de trabalho.</p>
-                    <div class="service-cta"><i class="fas fa-images"></i> Ver Opções</div>
+                    <img src="./images/catalogo/1.png" alt="Imagem representando uma leitura sobre carreira" data-i18n-attr="alt:services.career.alt">
+                    <h3 data-i18n="services.career.title">Vida Profissional</h3>
+                    <p class="service-description" data-i18n="services.career.text">Explore caminhos de carreira, identifique oportunidades e supere desafios no seu ambiente de trabalho.</p>
+                    <div class="service-cta"><i class="fas fa-images"></i> <span data-i18n="services.seeOptions">Ver Opções</span></div>
                 </div>
 
                 <!-- Card de Serviço 5 -->
                 <div class="service-card gallery-trigger" data-gallery-id="espiritual-modal" role="button" tabindex="0">
-                    <img src="./images/catalogo/1.png" alt="Imagem representando uma leitura sobre espiritualidade">
-                    <h3>Jornada Espiritual</h3>
-                    <p class="service-description">Conecte-se com sua vida passada, entenda sua missão nesta vida e receba conselhos para sua evolução espiritual.</p>
-                    <div class="service-cta"><i class="fas fa-images"></i> Ver Opções</div>
+                    <img src="./images/catalogo/1.png" alt="Imagem representando uma leitura sobre espiritualidade" data-i18n-attr="alt:services.spiritual.alt">
+                    <h3 data-i18n="services.spiritual.title">Jornada Espiritual</h3>
+                    <p class="service-description" data-i18n="services.spiritual.text">Conecte-se com sua vida passada, entenda sua missão nesta vida e receba conselhos para sua evolução espiritual.</p>
+                    <div class="service-cta"><i class="fas fa-images"></i> <span data-i18n="services.seeOptions">Ver Opções</span></div>
                 </div>
 
                 <!-- Card de Contato para Dúvidas -->
                 <div class="service-card contact-card">
-                    <img src="./images/catalogo/1.png" alt="Imagem representando contato para dúvidas">
-                    <h3>Ainda com Dúvidas?</h3>
-                    <p class="service-description">Qualquer dúvida sobre as leituras ou qual a melhor opção para você, entre em contato via WhatsApp que eu te ajudo a escolher.</p>
-                    <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20tenho%20uma%20d%C3%BAvida%20sobre%20as%20leituras!" target="_blank" class="service-cta whatsapp-cta">
-                        <i class="fab fa-whatsapp"></i> Entrar em Contato
+                    <img src="./images/catalogo/1.png" alt="Imagem representando contato para dúvidas" data-i18n-attr="alt:services.help.alt">
+                    <h3 data-i18n="services.help.title">Ainda com Dúvidas?</h3>
+                    <p class="service-description" data-i18n="services.help.text">Qualquer dúvida sobre as leituras ou qual a melhor opção para você, entre em contato via WhatsApp que eu te ajudo a escolher.</p>
+                    <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20tenho%20uma%20d%C3%BAvida%20sobre%20as%20leituras!" data-i18n-wa="question" target="_blank" class="service-cta whatsapp-cta">
+                        <i class="fab fa-whatsapp"></i> <span data-i18n="services.help.cta">Entrar em Contato</span>
                     </a>
                 </div>
 
@@ -145,11 +173,11 @@
     <footer>
         <div class="footer-content">
             <div class="footer-links">
-                <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20uma%20consulta!" target="_blank" aria-label="WhatsApp" class="footer-social"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20uma%20consulta!" data-i18n-wa="book" target="_blank" aria-label="WhatsApp" class="footer-social"><i class="fab fa-whatsapp"></i></a>
                 <a href="https://www.instagram.com/suatarologafavorita?igsh=cmtndjVtNDdqd3Vy&utm_source=qr" target="_blank" aria-label="Instagram" class="footer-social"><i class="fab fa-instagram"></i></a>
                 <a href="https://www.tiktok.com/@suatarologafavorita?_t=ZM-906mOH4ycci&_r=1" target="_blank" aria-label="TikTok" class="footer-social"><i class="fab fa-tiktok"></i></a>
             </div>
-            <p>&copy; 2026 | Pandora Bortolin - Sua Taróloga Favorita. Todos os direitos reservados.</p>
+            <p data-i18n="footer.copy">&copy; 2026 | Pandora Bortolin - Sua Taróloga Favorita. Todos os direitos reservados.</p>
         </div>
     </footer>
 
@@ -157,11 +185,11 @@
     <div id="pessoal-modal" class="modal gallery-modal" role="dialog" aria-modal="true" aria-labelledby="pessoal-modal-title">
         <div class="gallery-content">
             <div class="gallery-header">
-                <button type="button" class="close-modal gallery-close" aria-label="Fechar"><i class="fas fa-xmark"></i></button>
-                <span class="hero-eyebrow"><i class="fas fa-moon"></i> Opções de Tiragem</span>
-                <h2 id="pessoal-modal-title">Sua Vida Pessoal</h2>
+                <button type="button" class="close-modal gallery-close" aria-label="Fechar" data-i18n-attr="aria-label:gallery.close"><i class="fas fa-xmark"></i></button>
+                <span class="hero-eyebrow"><i class="fas fa-moon"></i> <span data-i18n="gallery.eyebrow">Opções de Tiragem</span></span>
+                <h2 id="pessoal-modal-title" data-i18n="services.personal.title">Sua Vida Pessoal</h2>
                 <div class="hero-divider" aria-hidden="true"><span>✦</span></div>
-                <p class="gallery-hint"><i class="fas fa-magnifying-glass-plus"></i> Toque na imagem para ampliar</p>
+                <p class="gallery-hint"><i class="fas fa-magnifying-glass-plus"></i> <span data-i18n="gallery.hint">Toque na imagem para ampliar</span></p>
             </div>
             <div class="gallery-grid">
                 <!-- Coloque aqui as imagens para a Leitura Vida Pessoal -->
@@ -261,11 +289,11 @@
     <div id="relacionamentos-modal" class="modal gallery-modal" role="dialog" aria-modal="true" aria-labelledby="relacionamentos-modal-title">
         <div class="gallery-content">
             <div class="gallery-header">
-                <button type="button" class="close-modal gallery-close" aria-label="Fechar"><i class="fas fa-xmark"></i></button>
-                <span class="hero-eyebrow"><i class="fas fa-moon"></i> Opções de Tiragem</span>
-                <h2 id="relacionamentos-modal-title">Relacionamentos</h2>
+                <button type="button" class="close-modal gallery-close" aria-label="Fechar" data-i18n-attr="aria-label:gallery.close"><i class="fas fa-xmark"></i></button>
+                <span class="hero-eyebrow"><i class="fas fa-moon"></i> <span data-i18n="gallery.eyebrow">Opções de Tiragem</span></span>
+                <h2 id="relacionamentos-modal-title" data-i18n="services.love.title">Relacionamentos</h2>
                 <div class="hero-divider" aria-hidden="true"><span>✦</span></div>
-                <p class="gallery-hint"><i class="fas fa-magnifying-glass-plus"></i> Toque na imagem para ampliar</p>
+                <p class="gallery-hint"><i class="fas fa-magnifying-glass-plus"></i> <span data-i18n="gallery.hint">Toque na imagem para ampliar</span></p>
             </div>
             <div class="gallery-grid">
                 <div class="gallery-item gallery-image-single">
@@ -342,11 +370,11 @@
     <div id="decisao-modal" class="modal gallery-modal" role="dialog" aria-modal="true" aria-labelledby="decisao-modal-title">
         <div class="gallery-content">
             <div class="gallery-header">
-                <button type="button" class="close-modal gallery-close" aria-label="Fechar"><i class="fas fa-xmark"></i></button>
-                <span class="hero-eyebrow"><i class="fas fa-moon"></i> Opções de Tiragem</span>
-                <h2 id="decisao-modal-title">Tomada de Decisão</h2>
+                <button type="button" class="close-modal gallery-close" aria-label="Fechar" data-i18n-attr="aria-label:gallery.close"><i class="fas fa-xmark"></i></button>
+                <span class="hero-eyebrow"><i class="fas fa-moon"></i> <span data-i18n="gallery.eyebrow">Opções de Tiragem</span></span>
+                <h2 id="decisao-modal-title" data-i18n="services.decision.title">Tomada de Decisão</h2>
                 <div class="hero-divider" aria-hidden="true"><span>✦</span></div>
-                <p class="gallery-hint"><i class="fas fa-magnifying-glass-plus"></i> Toque na imagem para ampliar</p>
+                <p class="gallery-hint"><i class="fas fa-magnifying-glass-plus"></i> <span data-i18n="gallery.hint">Toque na imagem para ampliar</span></p>
             </div>
             <div class="gallery-grid">
                 <div class="gallery-item gallery-image-single">
@@ -381,11 +409,11 @@
     <div id="profissional-modal" class="modal gallery-modal" role="dialog" aria-modal="true" aria-labelledby="profissional-modal-title">
         <div class="gallery-content">
             <div class="gallery-header">
-                <button type="button" class="close-modal gallery-close" aria-label="Fechar"><i class="fas fa-xmark"></i></button>
-                <span class="hero-eyebrow"><i class="fas fa-moon"></i> Opções de Tiragem</span>
-                <h2 id="profissional-modal-title">Vida Profissional</h2>
+                <button type="button" class="close-modal gallery-close" aria-label="Fechar" data-i18n-attr="aria-label:gallery.close"><i class="fas fa-xmark"></i></button>
+                <span class="hero-eyebrow"><i class="fas fa-moon"></i> <span data-i18n="gallery.eyebrow">Opções de Tiragem</span></span>
+                <h2 id="profissional-modal-title" data-i18n="services.career.title">Vida Profissional</h2>
                 <div class="hero-divider" aria-hidden="true"><span>✦</span></div>
-                <p class="gallery-hint"><i class="fas fa-magnifying-glass-plus"></i> Toque na imagem para ampliar</p>
+                <p class="gallery-hint"><i class="fas fa-magnifying-glass-plus"></i> <span data-i18n="gallery.hint">Toque na imagem para ampliar</span></p>
             </div>
             <div class="gallery-grid">
                 <div class="gallery-item gallery-image-single">
@@ -432,11 +460,11 @@
     <div id="espiritual-modal" class="modal gallery-modal" role="dialog" aria-modal="true" aria-labelledby="espiritual-modal-title">
         <div class="gallery-content">
             <div class="gallery-header">
-                <button type="button" class="close-modal gallery-close" aria-label="Fechar"><i class="fas fa-xmark"></i></button>
-                <span class="hero-eyebrow"><i class="fas fa-moon"></i> Opções de Tiragem</span>
-                <h2 id="espiritual-modal-title">Jornada Espiritual</h2>
+                <button type="button" class="close-modal gallery-close" aria-label="Fechar" data-i18n-attr="aria-label:gallery.close"><i class="fas fa-xmark"></i></button>
+                <span class="hero-eyebrow"><i class="fas fa-moon"></i> <span data-i18n="gallery.eyebrow">Opções de Tiragem</span></span>
+                <h2 id="espiritual-modal-title" data-i18n="services.spiritual.title">Jornada Espiritual</h2>
                 <div class="hero-divider" aria-hidden="true"><span>✦</span></div>
-                <p class="gallery-hint"><i class="fas fa-magnifying-glass-plus"></i> Toque na imagem para ampliar</p>
+                <p class="gallery-hint"><i class="fas fa-magnifying-glass-plus"></i> <span data-i18n="gallery.hint">Toque na imagem para ampliar</span></p>
             </div>
             <div class="gallery-grid">
                 <div class="gallery-item gallery-image-single">
@@ -499,9 +527,12 @@
 
     <!-- Lightbox para ampliar imagens do catálogo -->
     <div id="image-modal" class="modal modal-lightbox">
-        <button type="button" class="close-modal" id="close-image-modal" aria-label="Fechar imagem"><i class="fas fa-xmark"></i></button>
+        <button type="button" class="close-modal" id="close-image-modal" aria-label="Fechar imagem" data-i18n-attr="aria-label:gallery.closeImage"><i class="fas fa-xmark"></i></button>
         <img class="modal-content" id="modal-img" alt="Visualização ampliada da tiragem">
     </div>
+
+    <!-- Tradução (precisa vir antes dos outros scripts) -->
+    <script src="./js/i18n.js"></script>
 
     <script>
         // Script para animar elementos no scroll
@@ -523,19 +554,28 @@
         const navList = document.getElementById('nav-menu-list');
         const menuIcon = menu.querySelector('i');
 
+        function updateMenuLabel() {
+            const isOpen = navList.classList.contains('active');
+            menu.setAttribute('aria-label', isOpen
+                ? window.i18n.t('nav.menuClose', 'Fechar menu')
+                : window.i18n.t('nav.menuOpen', 'Abrir menu'));
+        }
+
         function toggleMobileMenu(forceClose = false) {
             const isOpen = forceClose ? false : !navList.classList.contains('active');
             navList.classList.toggle('active', isOpen);
             menu.setAttribute('aria-expanded', String(isOpen));
-            menu.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
             menuIcon.classList.toggle('fa-bars', !isOpen);
             menuIcon.classList.toggle('fa-xmark', isOpen);
+            updateMenuLabel();
         }
 
         menu.addEventListener('click', () => toggleMobileMenu());
         navList.querySelectorAll('.nav-link').forEach((link) => {
             link.addEventListener('click', () => toggleMobileMenu(true));
         });
+        document.addEventListener('languagechange', updateMenuLabel);
+        updateMenuLabel();
 
         // Modais da galeria de tiragens e lightbox de imagem
         const imageModal = document.getElementById('image-modal');
