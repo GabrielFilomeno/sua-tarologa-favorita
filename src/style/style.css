@@ -963,6 +963,11 @@ details p {
     flex-shrink: 0;
 }
 
+.nav-brand-badge svg {
+    width: 62%;
+    height: 62%;
+}
+
 .menu-icon {
     display: none; /* Esconde o ícone do menu em telas grandes */
     background: none;
