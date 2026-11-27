@@ -96,7 +96,7 @@
                     <h3>Sua Vida Pessoal</h3>
                     <p class="service-description">Uma análise sobre sua vida pessoal. Ideal para um panorama geral e autoconhecimento.</p>
                     <div class="service-price">A partir de R$ 40,00</div>
-                    <div class="service-cta">Ver Opções</div>
+                    <div class="service-cta"><i class="fas fa-images"></i> Ver Opções</div>
                 </div>
 
                 <!-- Card de Serviço 2 -->
@@ -105,7 +105,7 @@
                     <h3>Relacionamentos</h3>
                     <p class="service-description">Focada em questões amorosas, para qualquer status de relacionamento romântico. Entenda a dinâmica, os desafios e os caminhos para a harmonia.</p>
                     <div class="service-price">A partir de R$ 35,00</div>
-                    <div class="service-cta">Ver Opções</div>
+                    <div class="service-cta"><i class="fas fa-images"></i> Ver Opções</div>
                 </div>
 
                 <!-- Card de Serviço 3 -->
@@ -114,7 +114,7 @@
                     <h3>Tomada de Decisão</h3>
                     <p class="service-description">Receba clareza e orientação para fazer escolhas importantes com mais confiança e segurança.</p>
                     <div class="service-price">A partir de R$ 40,00</div>
-                    <div class="service-cta">Ver Opções</div>
+                    <div class="service-cta"><i class="fas fa-images"></i> Ver Opções</div>
                 </div>
 
                 <!-- Card de Serviço 4 -->
@@ -123,7 +123,7 @@
                     <h3>Vida Profissional</h3>
                     <p class="service-description">Explore caminhos de carreira, identifique oportunidades e supere desafios no seu ambiente de trabalho.</p>
                     <div class="service-price">A partir de R$ 45,00</div>
-                    <div class="service-cta">Ver Opções</div>
+                    <div class="service-cta"><i class="fas fa-images"></i> Ver Opções</div>
                 </div>
 
                 <!-- Card de Serviço 5 -->
@@ -132,7 +132,7 @@
                     <h3>Jornada Espiritual</h3>
                     <p class="service-description">Conecte-se com sua vida passada, entenda sua missão nesta vida e receba conselhos para sua evolução espiritual.</p>
                     <div class="service-price">A partir de R$ 35,00</div>
-                    <div class="service-cta">Ver Opções</div>
+                    <div class="service-cta"><i class="fas fa-images"></i> Ver Opções</div>
                 </div>
 
                 <!-- Card de Contato para Dúvidas -->
@@ -150,7 +150,14 @@
     </main>
 
     <footer>
-        <p>&copy; 2025 | Pandora Bortolin - Tarô Místico das Fadas. Todos os direitos reservados.</p>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20uma%20consulta!" target="_blank" aria-label="WhatsApp" class="footer-social"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://www.instagram.com/suatarologafavorita?igsh=cmtndjVtNDdqd3Vy&utm_source=qr" target="_blank" aria-label="Instagram" class="footer-social"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.tiktok.com/@suatarologafavorita?_t=ZM-906mOH4ycci&_r=1" target="_blank" aria-label="TikTok" class="footer-social"><i class="fab fa-tiktok"></i></a>
+            </div>
+            <p>&copy; 2026 | Pandora Bortolin - Tarô Místico das Fadas. Todos os direitos reservados.</p>
+        </div>
     </footer>
 
     <!-- Modal/Gallery para Leitura Vida Pessoal -->
@@ -472,6 +479,12 @@
         </div>
     </div>
 
+    <!-- Lightbox para ampliar imagens do catálogo -->
+    <div id="image-modal" class="modal modal-lightbox">
+        <span class="close-modal" id="close-image-modal">&times;</span>
+        <img class="modal-content" id="modal-img" alt="Visualização ampliada da tiragem">
+    </div>
+
     <script>
         // Script para animar elementos no scroll
         const observer = new IntersectionObserver((entries) => {
@@ -528,11 +541,38 @@
         });
 
         // Fecha o modal se o usuário clicar fora do conteúdo
-        window.onclick = function(event) {
+        window.addEventListener('click', (event) => {
             if (event.target.classList.contains('modal')) {
                 event.target.style.display = 'none';
             }
-        }
+        });
+
+        // Lightbox ao clicar nas imagens dentro da galeria
+        const imageModal = document.getElementById('image-modal');
+        const modalImg = document.getElementById('modal-img');
+        const closeImageModal = document.getElementById('close-image-modal');
+
+        document.querySelectorAll('.gallery-image-single img, .gallery-image-pair .image-container img').forEach((img) => {
+            img.addEventListener('click', () => {
+                imageModal.style.display = 'flex';
+                modalImg.src = img.src;
+                modalImg.alt = img.alt;
+            });
+        });
+
+        closeImageModal.addEventListener('click', () => {
+            imageModal.style.display = 'none';
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                if (imageModal.style.display === 'flex') {
+                    imageModal.style.display = 'none';
+                } else {
+                    modals.forEach(modal => modal.style.display = 'none');
+                }
+            }
+        });
     </script>
 
 </body>

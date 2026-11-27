@@ -275,13 +275,55 @@ main {
 /* Rodapé */
 footer {
     text-align: center;
-    padding: 1.5rem;
+    padding: 1.75rem 1.5rem;
     width: 100%;
     box-sizing: border-box;
-    background-color: #e6dcf0; /* Lilás bem claro */
-    color: #4b3f5c;
+    background: linear-gradient(90deg, #1c112a, #2d1844);
+    border-top: 2px solid rgba(200, 162, 200, 0.35);
+    color: #efe8f7;
     font-size: 0.9rem;
     margin-top: 2rem;
+}
+
+.footer-content {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.footer-content p {
+    margin: 0;
+    color: #d8c8eb;
+}
+
+.footer-links {
+    display: flex;
+    gap: 0.85rem;
+    justify-content: center;
+}
+
+.footer-social {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: rgba(200, 162, 200, 0.14);
+    border: 1px solid rgba(200, 162, 200, 0.28);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 1.05rem;
+    transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.footer-social:hover {
+    background-color: #8c53c6;
+    border-color: #c8a2c8;
+    transform: translateY(-2px);
 }
 
 /* Estilos da Seção de Serviços */
@@ -295,6 +337,7 @@ footer {
 .service-card {
     background: #fff;
     border-radius: 15px;
+    border: 1px solid #ece3f5;
     overflow: hidden; /* Garante que a imagem não ultrapasse as bordas arredondadas */
     box-shadow: 0 8px 25px rgba(140, 93, 184, 0.1);
     text-align: center;
@@ -341,6 +384,10 @@ footer {
     text-decoration: none;
     padding: 1rem;
     font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
     transition: background-color 0.3s ease;
 }
 
@@ -392,20 +439,29 @@ footer {
 /* Container do botão de Voltar (Página de Serviços) */
 .back-to-home {
     position: sticky;
-    top: 70px; /* Altura do navbar, para colar logo abaixo dele */
-    background-color: #f4f0f8; /* Cor de fundo para não ficar transparente */
-    padding: 1rem 0;
+    top: 82px; /* Fica flutuando logo abaixo do navbar */
     z-index: 998; /* Garante que fique acima do conteúdo, mas abaixo do menu */
     text-align: center;
-    margin-bottom: 2rem;
-    /* Adiciona uma sombra sutil para destacar quando o conteúdo rola por baixo */
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    margin-bottom: 1.5rem;
+    pointer-events: none;
+}
+
+.back-to-home .button-secondary {
+    pointer-events: auto;
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 4px 16px rgba(92, 37, 141, 0.14);
+}
+
+.back-to-home .button-secondary:hover {
+    background-color: #8c53c6;
 }
 
 /* Estilos da Seção FAQ */ 
 .faq-item {
     border-bottom: 1px solid #e6dcf0;
-    padding: 1rem 0;
+    padding: 0.5rem 0;
 }
 
 .faq-item:last-child {
@@ -414,6 +470,17 @@ footer {
 
 details {
     font-size: 1rem;
+    border-radius: 12px;
+    padding: 0.65rem 0.9rem;
+    transition: background-color 0.25s ease;
+}
+
+details[open] {
+    background-color: #faf7fd;
+}
+
+details[open] summary {
+    color: #8c53c6;
 }
 
 summary {
@@ -458,27 +525,45 @@ details p {
 }
 
 /* Estilos da Seção de Depoimentos */
+.section-subtitle {
+    text-align: center;
+    color: #746489;
+    font-size: 0.92rem;
+    margin: -0.75rem 0 0 0;
+}
+
+.section-subtitle i {
+    color: #8c53c6;
+    margin-right: 0.3rem;
+}
+
 .testimonials-container {
     display: grid;
     /* Cria colunas que se ajustam automaticamente */
     grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
     gap: 1.5rem;
-    margin-top: 2rem;
+    margin-top: 1.5rem;
 }
 
 .testimonial-item {
     background-color: #f4f0f8; /* Mesmo lilás clarinho do fundo */
     border-radius: 20px;
-    padding: 0.5rem;
+    padding: 0.55rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     border-left: 4px solid #8c53c6; /* Lilás mais forte */
     box-shadow: 0 4px 15px rgba(140, 93, 184, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.testimonial-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(140, 93, 184, 0.16);
 }
 
 .testimonial-item blockquote {
-    margin: 0 0 1rem 0;
+    margin: 0;
     font-style: italic;
     color: #4b3f5c;
     flex-grow: 1; /* Garante que o texto ocupe o espaço disponível */
@@ -487,7 +572,7 @@ details p {
 .testimonial-item blockquote img {
     width: 100%; /* Faz a imagem ocupar toda a largura do card */
     display: block; /* Remove espaços extras que a imagem possa ter */
-    border-radius: 25px; /* Adiciona bordas arredondadas */
+    border-radius: 16px; /* Adiciona bordas arredondadas */
 }
 
 .testimonial-item cite {
@@ -522,6 +607,10 @@ details p {
     align-items: center;
     justify-content: center;
     animation: fadeIn 0.5s;
+}
+
+.modal-lightbox {
+    z-index: 1100;
 }
 
 .modal-content {
@@ -578,16 +667,17 @@ details p {
     gap: 1.5rem;
 }
 .gallery-image-pair::before {
-    content: 'Tiragem Única';
+    content: 'Tiragem Complementar';
     position: absolute;
     top: -12px;
     left: 50%;
     transform: translateX(-50%);
     background-color: #f4f0f8; /* Cor de fundo do modal para criar um recorte na borda */
     color: #8c53c6;
-    padding: 0 5px;
+    padding: 0 10px;
     font-weight: 600;
     font-size: 0.9rem;
+    white-space: nowrap;
 }
 
 /* Adiciona o texto "Tiragem Única" acima da imagem individual */
@@ -945,7 +1035,7 @@ details p {
     }
 
     .gallery-image-pair, .gallery-image-single {
-        padding: 0.8rem 0.3rem 0.3rem 0.3rem; /* Diminui o padding dos containers de imagem */
+        padding: 1.5rem 0.75rem 1rem; /* Mantém espaço no topo para o rótulo da tiragem */
     }
 
     /* Faz as imagens complementares ficarem uma embaixo da outra no mobile */
