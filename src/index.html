@@ -63,21 +63,25 @@
   <body>
     <nav class="navbar">
       <div class="navbar-container">
-        <a href="index.html" class="nav-logo"
-          ><i class="fas fa-home"></i> Tarô Místico das Fadas</a
+        <a href="index.html" class="nav-logo">
+          <span class="nav-brand-badge" aria-hidden="true"
+            ><i class="fas fa-wand-magic-sparkles"></i
+          ></span>
+          <span>Tarô Místico das Fadas</span>
+        </a>
+        <button
+          type="button"
+          class="menu-icon"
+          id="mobile-menu"
+          aria-label="Abrir menu"
+          aria-expanded="false"
         >
-        <div class="menu-icon" id="mobile-menu">
           <i class="fas fa-bars"></i>
-        </div>
+        </button>
         <ul class="nav-menu" id="nav-menu-list">
           <li class="nav-item">
             <a href="#sobre" class="nav-link"
-              ><i class="fas fa-book-open"></i> Sobre</a
-            >
-          </li>
-          <li class="nav-item">
-            <a href="#consultas" class="nav-link"
-              ><i class="fas fa-comments"></i> Agendar Consulta</a
+              ><i class="fas fa-feather-pointed"></i> Sobre</a
             >
           </li>
           <li class="nav-item">
@@ -88,6 +92,11 @@
           <li class="nav-item">
             <a href="#faq" class="nav-link"
               ><i class="fas fa-circle-question"></i> FAQ</a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="#consultas" class="nav-link nav-cta"
+              ><i class="fas fa-comments"></i> Agendar Consulta</a
             >
           </li>
         </ul>
@@ -327,9 +336,22 @@
       // Script para o menu hambúrguer
       const menu = document.getElementById("mobile-menu");
       const navList = document.getElementById("nav-menu-list");
+      const menuIcon = menu.querySelector("i");
 
-      menu.addEventListener("click", () => {
-        navList.classList.toggle("active");
+      function toggleMobileMenu(forceClose = false) {
+        const isOpen = forceClose
+          ? false
+          : !navList.classList.contains("active");
+        navList.classList.toggle("active", isOpen);
+        menu.setAttribute("aria-expanded", String(isOpen));
+        menu.setAttribute("aria-label", isOpen ? "Fechar menu" : "Abrir menu");
+        menuIcon.classList.toggle("fa-bars", !isOpen);
+        menuIcon.classList.toggle("fa-xmark", isOpen);
+      }
+
+      menu.addEventListener("click", () => toggleMobileMenu());
+      navList.querySelectorAll(".nav-link").forEach((link) => {
+        link.addEventListener("click", () => toggleMobileMenu(true));
       });
 
       // Script para o Modal da Imagem

@@ -578,14 +578,16 @@ details p {
 
 /* Estilos do Menu de Navegação */
 .navbar {
-    background: rgba(26, 18, 36, 0.85); /* Roxo bem escuro e semitransparente */
-    backdrop-filter: blur(10px); /* Efeito de vidro fosco */
-    -webkit-backdrop-filter: blur(10px);
+    background: linear-gradient(90deg, rgba(28, 17, 42, 0.92), rgba(45, 24, 68, 0.88));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(200, 162, 200, 0.22);
+    box-shadow: 0 6px 24px rgba(26, 18, 36, 0.22);
     height: 70px;
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 1.1rem;
+    font-size: 1rem;
     position: fixed;
     top: 0;
     left: 0;
@@ -602,48 +604,111 @@ details p {
     width: 100%;
     max-width: 1100px;
     padding: 0 2rem;
+    box-sizing: border-box;
 }
 
 .nav-logo {
     color: #fff;
     font-family: 'Cinzel', serif;
     text-decoration: none;
-    font-size: 1.4rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
     display: flex;
     align-items: center;
-    gap: 0.7rem;
+    gap: 0.75rem;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.nav-logo:hover {
+    opacity: 0.95;
+    transform: translateY(-1px);
+}
+
+.nav-brand-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #8c53c6, #c8a2c8);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    color: #fff;
+    box-shadow: 0 0 14px rgba(200, 162, 200, 0.45);
+    flex-shrink: 0;
 }
 
 .menu-icon {
     display: none; /* Esconde o ícone do menu em telas grandes */
+    background: none;
+    border: none;
+    padding: 0.4rem;
 }
 
 .nav-menu {
     display: flex;
+    align-items: center;
+    gap: 0.45rem;
     list-style: none;
+    margin: 0;
+    padding: 0;
     text-align: center;
 }
 
 .nav-item {
-    height: 70px;
+    display: flex;
+    align-items: center;
 }
 
 .nav-link {
-    color: #f4f0f8;
-    display: flex;
+    color: #efe8f7;
+    display: inline-flex;
     align-items: center;
     text-decoration: none;
-    padding: 0 1.5rem;
-    gap: 0.5rem; /* Espaçamento entre o ícone e o texto */
-    border-radius: 8px; /* Adiciona bordas arredondadas */
-    height: 100%;
-    transition: color 0.3s ease, background-color 0.4s ease; /* Transição suave para cor e fundo */
+    padding: 0.55rem 1rem;
+    gap: 0.45rem;
+    border-radius: 999px;
+    font-size: 0.96rem;
+    white-space: nowrap;
+    transition: color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
 }
 
-.nav-link:hover {
-    /* Ilumina o fundo com um lilás sutil */
-    background-color: rgba(200, 162, 200, 0.15);
-    color: #fff; /* Garante que o texto fique branco e nítido */
+.nav-link i {
+    font-size: 0.9rem;
+    color: #d8bee8;
+    transition: color 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background-color: rgba(200, 162, 200, 0.18);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.nav-link:hover i,
+.nav-link.active i {
+    color: #fff;
+}
+
+.nav-link.nav-cta {
+    margin-left: 0.35rem;
+    padding: 0.58rem 1.25rem;
+    background: linear-gradient(135deg, #8c53c6, #a974db);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 4px 14px rgba(140, 83, 198, 0.4);
+}
+
+.nav-link.nav-cta i {
+    color: #fff;
+}
+
+.nav-link.nav-cta:hover {
+    background: linear-gradient(135deg, #9a62d4, #b989e6);
+    box-shadow: 0 6px 18px rgba(169, 116, 219, 0.55);
+    transform: translateY(-2px);
 }
 
 /* Keyframes para as animações */
@@ -677,22 +742,38 @@ details p {
 /* Responsividade para telas menores */
 @media (max-width: 800px) {
     .navbar-container {
-        padding: 0 1.5rem;
+        padding: 0 1.25rem;
+    }
+
+    .nav-logo {
+        font-size: 1.08rem;
+        gap: 0.55rem;
+    }
+
+    .nav-brand-badge {
+        width: 32px;
+        height: 32px;
+        font-size: 0.85rem;
     }
 
     .nav-menu {
-        display: grid;
-        grid-template-columns: 1fr;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.65rem;
         position: absolute;
         top: 70px;
         left: 0; /* Mantém no canto para o transform funcionar corretamente */
         width: 100%;
-        background: rgba(26, 18, 36, 0.98);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        padding: 2rem 0;
+        box-sizing: border-box;
+        background: rgba(28, 17, 42, 0.97);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(200, 162, 200, 0.22);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+        padding: 1.5rem 1.25rem;
         transform: translateX(-100%); /* Começa fora da tela usando transform */
-        transition: transform 0.4s ease-in-out; /* Anima a propriedade transform */
+        transition: transform 0.35s ease-in-out; /* Anima a propriedade transform */
     }
 
     .nav-menu.active {
@@ -700,19 +781,30 @@ details p {
     }
 
     .nav-item {
-        height: auto;
-        padding: 1rem 0;
+        width: 100%;
+        justify-content: center;
+        padding: 0;
     }
 
     .nav-link {
+        width: 100%;
+        max-width: 280px;
         justify-content: center;
-        font-size: 1.3rem;
+        padding: 0.85rem 1.25rem;
+        font-size: 1.15rem;
+    }
+
+    .nav-link.nav-cta {
+        margin-left: 0;
+        margin-top: 0.35rem;
     }
 
     .menu-icon {
-        display: block; /* Mostra o ícone do menu */
+        display: inline-flex; /* Mostra o ícone do menu */
+        align-items: center;
+        justify-content: center;
         cursor: pointer;
-        font-size: 1.8rem;
+        font-size: 1.6rem;
         color: #fff;
     }
 
@@ -725,7 +817,7 @@ details p {
     }
 
     .hero {
-        margin-top: 60px; /* Ajusta o espaçamento para a altura do menu em mobile */
+        margin-top: 70px; /* Ajusta o espaçamento para a altura do menu em mobile */
         padding: 2rem 1rem;
     }
 
