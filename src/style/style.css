@@ -369,13 +369,7 @@ footer {
     flex-grow: 1; /* Faz a descrição ocupar o espaço disponível */
     font-size: 0.95rem;
     color: #4b3f5c;
-}
-
-.service-card .service-price {
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: #4b3f5c;
-    margin: 1.5rem 0;
+    margin-bottom: 1.5rem; /* Espaço entre a descrição e o botão */
 }
 
 .service-card .service-cta {
