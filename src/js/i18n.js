@@ -20,12 +20,13 @@
 
     const EN = {
         // Títulos da aba e descrições
-        'meta.title.index': 'Sua Taróloga Favorita - Tarot Reader Pandora Bortolin',
+        'meta.title.index': 'Your Favorite Tarot Reader - Pandora Bortolin',
         'meta.desc.index': 'Guide your heart through the cards. Discover the paths opening up for you with tarot readings full of clarity, warmth and intuition.',
-        'meta.title.services': 'Types of Readings - Sua Taróloga Favorita',
+        'meta.title.services': 'Types of Readings - Your Favorite Tarot Reader',
         'meta.desc.services': 'Explore the reading options: single questions, timed readings and themed spreads for love, career and more.',
 
         // Menu
+        'nav.brand': 'Your Favorite Tarot Reader',
         'nav.menuOpen': 'Open menu',
         'nav.menuClose': 'Close menu',
         'nav.about': 'About',
@@ -35,7 +36,7 @@
         'nav.language': 'Language',
 
         // Hero (início)
-        'hero.logoAlt': 'Sua Taróloga Favorita emblem',
+        'hero.logoAlt': 'Your Favorite Tarot Reader emblem',
         'hero.eyebrow': 'Oracle &amp; Self-Discovery',
         'hero.title': 'Tarot Reader Pandora Bortolin',
         'hero.slogan': '"Guide your heart through the cards"',
@@ -81,7 +82,7 @@
         'testimonials.alt4': 'Client testimonial 4 (in Portuguese)',
 
         // Rodapé
-        'footer.copy': '&copy; 2026 | Pandora Bortolin - Sua Taróloga Favorita. All rights reserved.',
+        'footer.copy': '&copy; 2026 | Pandora Bortolin - Your Favorite Tarot Reader. All rights reserved.',
 
         // Página de leituras
         'services.eyebrow': 'Spread Catalog',

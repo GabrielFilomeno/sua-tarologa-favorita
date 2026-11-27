@@ -1156,6 +1156,20 @@ html[data-lang="en"] .gallery-image-pair::before {
     content: '✦✦ Two-part spread';
 }
 
+/* Nome da marca em inglês é mais longo: compacta no celular */
+@media (max-width: 920px) {
+    html[data-lang="en"] .nav-logo {
+        line-height: 1.15;
+    }
+}
+
+@media (max-width: 400px) {
+    html[data-lang="en"] .nav-logo {
+        font-size: 0.9rem;
+        letter-spacing: 0;
+    }
+}
+
 /* Keyframes para as animações */
 @keyframes gradientAnimation {
     0% { background-position: 0% 50%; }
