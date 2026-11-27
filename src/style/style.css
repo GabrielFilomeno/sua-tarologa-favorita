@@ -117,6 +117,58 @@ main {
 .instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
 .tiktok { background-color: #000000; }
 
+/* Informações de Pagamento */
+.payment-banner {
+    background-color: #f4f0f8;
+    border: 1px solid #e6dcf0;
+    border-left: 4px solid #8c53c6;
+    border-radius: 12px;
+    padding: 0.9rem 1.25rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem 1.25rem;
+}
+
+.contact-links + .payment-banner {
+    margin-top: 1.75rem;
+    margin-bottom: 0;
+}
+
+.payment-banner-title {
+    font-weight: 600;
+    color: #8c53c6;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.payment-methods {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+}
+
+.payment-badge {
+    background-color: #ffffff;
+    border: 1px solid #e6dcf0;
+    border-radius: 50px;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.92rem;
+    color: #4b3f5c;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    box-shadow: 0 2px 8px rgba(140, 93, 184, 0.08);
+}
+
+.payment-badge i {
+    color: #8c53c6;
+}
+
 /* Rodapé */
 footer {
     text-align: center;
