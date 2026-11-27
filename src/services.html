@@ -2,17 +2,31 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Escolhe o idioma antes de mostrar a página (navegador ou escolha salva) -->
+    <!-- Escolhe o idioma antes de mostrar a página:
+         link com ?lang= > escolha salva > idioma do navegador.
+         Robôs de busca sempre veem PT, a não ser pelo link ?lang=en -->
     <script>
         (function () {
-            var lang;
-            try { lang = localStorage.getItem('lang'); } catch (e) {}
+            var base = 'https://suatarologafavorita.vercel.app/services.html';
+            var lang, fromUrl;
+            try { fromUrl = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+            if (fromUrl === 'pt' || fromUrl === 'en') {
+                lang = fromUrl;
+                try { localStorage.setItem('lang', fromUrl); } catch (e) {}
+            } else {
+                try { lang = localStorage.getItem('lang'); } catch (e) {}
+            }
             if (lang !== 'pt' && lang !== 'en') {
                 var browser = (navigator.languages && navigator.languages[0]) || navigator.language || 'pt';
-                lang = /^pt\b/i.test(browser) ? 'pt' : 'en';
+                var isBot = /bot|crawl|spider|slurp|preview/i.test(navigator.userAgent);
+                lang = isBot || /^pt\b/i.test(browser) ? 'pt' : 'en';
             }
+            var canonical = document.createElement('link');
+            canonical.rel = 'canonical';
+            canonical.href = fromUrl === 'en' ? base + '?lang=en' : base;
+            document.head.appendChild(canonical);
             var root = document.documentElement;
             root.setAttribute('data-lang', lang);
             if (lang === 'en') {
@@ -29,6 +43,15 @@
 
     <!-- Favicon -->
     <link rel="icon" href="./images/favicon.png" type="image/png">
+
+    <!-- Versões em outros idiomas, para os motores de busca -->
+    <link rel="alternate" hreflang="pt-BR" href="https://suatarologafavorita.vercel.app/services.html">
+    <link rel="alternate" hreflang="en" href="https://suatarologafavorita.vercel.app/services.html?lang=en">
+    <link rel="alternate" hreflang="x-default" href="https://suatarologafavorita.vercel.app/services.html">
+
+    <meta property="og:site_name" content="Sua Taróloga Favorita">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:locale:alternate" content="en_US">
     <meta property="og:title" content="Tipos de Leitura - Sua Taróloga Favorita">
     <meta property="og:description" content="Conheça as opções de leitura: perguntas avulsas, consulta por tempo, e tiragens temáticas para amor, carreira e mais.">
     <meta property="og:image" content="https://suatarologafavorita.vercel.app/images/logo.jpg">

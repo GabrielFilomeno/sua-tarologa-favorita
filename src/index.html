@@ -4,23 +4,43 @@
     <meta charset="UTF-8" />
     <meta
       name="viewport"
-      content="width=device-width, initial-scale=1.0, user-scalable=no"
+      content="width=device-width, initial-scale=1.0"
     />
 
-    <!-- Escolhe o idioma antes de mostrar a página (navegador ou escolha salva) -->
+    <!-- Escolhe o idioma antes de mostrar a página:
+         link com ?lang= > escolha salva > idioma do navegador.
+         Robôs de busca sempre veem PT, a não ser pelo link ?lang=en -->
     <script>
       (function () {
-        var lang;
+        var base = "https://suatarologafavorita.vercel.app/";
+        var lang, fromUrl;
         try {
-          lang = localStorage.getItem("lang");
+          fromUrl = new URLSearchParams(location.search).get("lang");
         } catch (e) {}
+        if (fromUrl === "pt" || fromUrl === "en") {
+          lang = fromUrl;
+          try {
+            localStorage.setItem("lang", fromUrl);
+          } catch (e) {}
+        } else {
+          try {
+            lang = localStorage.getItem("lang");
+          } catch (e) {}
+        }
         if (lang !== "pt" && lang !== "en") {
           var browser =
             (navigator.languages && navigator.languages[0]) ||
             navigator.language ||
             "pt";
-          lang = /^pt\b/i.test(browser) ? "pt" : "en";
+          var isBot = /bot|crawl|spider|slurp|preview/i.test(
+            navigator.userAgent
+          );
+          lang = isBot || /^pt\b/i.test(browser) ? "pt" : "en";
         }
+        var canonical = document.createElement("link");
+        canonical.rel = "canonical";
+        canonical.href = fromUrl === "en" ? base + "?lang=en" : base;
+        document.head.appendChild(canonical);
         var root = document.documentElement;
         root.setAttribute("data-lang", lang);
         if (lang === "en") {
@@ -46,6 +66,53 @@
     <!-- Favicon -->
     <link rel="icon" href="./images/favicon.png" type="image/png" />
 
+    <!-- Versões em outros idiomas, para os motores de busca -->
+    <link
+      rel="alternate"
+      hreflang="pt-BR"
+      href="https://suatarologafavorita.vercel.app/"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://suatarologafavorita.vercel.app/?lang=en"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://suatarologafavorita.vercel.app/"
+    />
+
+    <!-- Dados estruturados: quem é e onde encontrar -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "Sua Taróloga Favorita",
+            "alternateName": "Your Favorite Tarot Reader",
+            "url": "https://suatarologafavorita.vercel.app/",
+            "inLanguage": ["pt-BR", "en"]
+          },
+          {
+            "@type": "Person",
+            "name": "Pandora Bortolin",
+            "jobTitle": "Taróloga",
+            "url": "https://suatarologafavorita.vercel.app/",
+            "image": "https://suatarologafavorita.vercel.app/images/logo.jpg",
+            "sameAs": [
+              "https://www.instagram.com/suatarologafavorita",
+              "https://www.tiktok.com/@suatarologafavorita"
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <meta property="og:site_name" content="Sua Taróloga Favorita" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale:alternate" content="en_US" />
     <meta
       property="og:title"
       content="Sua Taróloga Favorita - Taróloga Pandora Bortolin"
@@ -60,7 +127,7 @@
     />
     <meta
       property="og:url"
-      content="https://suatarologafavorita.vercel.app/index.html"
+      content="https://suatarologafavorita.vercel.app/"
     />
     <meta property="og:type" content="website" />
 

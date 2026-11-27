@@ -311,6 +311,16 @@
             } catch (error) {
                 /* navegador sem acesso ao armazenamento: segue sem salvar */
             }
+            // Tira o ?lang= do endereço para a escolha salva valer ao recarregar
+            try {
+                const url = new URL(location.href);
+                if (url.searchParams.has('lang')) {
+                    url.searchParams.delete('lang');
+                    history.replaceState(null, '', url.pathname + url.search + url.hash);
+                }
+            } catch (error) {
+                /* sem suporte: o endereço fica como está */
+            }
         }
 
         root.classList.remove('i18n-pending');
