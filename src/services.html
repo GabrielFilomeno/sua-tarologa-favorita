@@ -154,13 +154,18 @@
     </footer>
 
     <!-- Modal/Gallery para Leitura Vida Pessoal -->
-    <div id="pessoal-modal" class="modal">
-        <span class="close-modal">&times;</span>
+    <div id="pessoal-modal" class="modal gallery-modal" role="dialog" aria-modal="true" aria-labelledby="pessoal-modal-title">
         <div class="gallery-content">
-            <h2>Opções de Tiragem - Sua Vida Pessoal</h2>
+            <div class="gallery-header">
+                <button type="button" class="close-modal gallery-close" aria-label="Fechar"><i class="fas fa-xmark"></i></button>
+                <span class="hero-eyebrow"><i class="fas fa-moon"></i> Opções de Tiragem</span>
+                <h2 id="pessoal-modal-title">Sua Vida Pessoal</h2>
+                <div class="hero-divider" aria-hidden="true"><span>✦</span></div>
+                <p class="gallery-hint"><i class="fas fa-magnifying-glass-plus"></i> Toque na imagem para ampliar</p>
+            </div>
             <div class="gallery-grid">
                 <!-- Coloque aqui as imagens para a Leitura Vida Pessoal -->
-                <div class="gallery-image-pair">
+                <div class="gallery-item gallery-image-pair">
                     <div class="image-container">
                         <img src="./images/catalogo/pessoal1-a.png" alt="Opção de tiragem pessoal 1-a">
                         <img src="./images/catalogo/pessoal1-b.png" alt="Opção de tiragem pessoal 1-b">
@@ -169,7 +174,7 @@
                         <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
                     </a>
                 </div>
-                <div class="gallery-image-pair">
+                <div class="gallery-item gallery-image-pair">
                     <div class="image-container">
                         <img src="./images/catalogo/pessoal2-a.png" alt="Opção de tiragem pessoal 2-a">
                         <img src="./images/catalogo/pessoal2-b.png" alt="Opção de tiragem pessoal 2-b">
@@ -178,43 +183,43 @@
                         <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
                     </a>
                 </div>
-                <div class="gallery-image-single">
+                <div class="gallery-item gallery-image-single">
                     <img src="./images/catalogo/pessoal3.png" alt="Opção de tiragem pessoal 3">
                     <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20Análise%20geral" target="_blank" class="gallery-book-button">
                         <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
                     </a>
                 </div>
-                <div class="gallery-image-single">
+                <div class="gallery-item gallery-image-single">
                     <img src="./images/catalogo/pessoal4.png" alt="Opção de tiragem pessoal 4">
                     <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20Sobre%20sua%20semana" target="_blank" class="gallery-book-button">
                         <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
                     </a>
                 </div>
-                <div class="gallery-image-single">
+                <div class="gallery-item gallery-image-single">
                     <img src="./images/catalogo/pessoal5.png" alt="Opção de tiragem pessoal 5">
                     <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20Relações" target="_blank" class="gallery-book-button">
                         <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
                     </a>
                 </div>
-                <div class="gallery-image-single">
+                <div class="gallery-item gallery-image-single">
                     <img src="./images/catalogo/pessoal6.png" alt="Opção de tiragem pessoal 6">
                     <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20Sua%20sáude" target="_blank" class="gallery-book-button">
                         <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
                     </a>
                 </div>
-                <div class="gallery-image-single">
+                <div class="gallery-item gallery-image-single">
                     <img src="./images/catalogo/pessoal7.png" alt="Opção de tiragem pessoal 7">
                     <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20Família" target="_blank" class="gallery-book-button">
                         <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
                     </a>
                 </div>
-                <div class="gallery-image-single">
+                <div class="gallery-item gallery-image-single">
                     <img src="./images/catalogo/pessoal8.png" alt="Opção de tiragem pessoal 8">
                     <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20Seu%20aniversário" target="_blank" class="gallery-book-button">
                         <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
                     </a>
                 </div>
-                <div class="gallery-image-pair">
+                <div class="gallery-item gallery-image-pair">
                     <div class="image-container">
                         <img src="./images/catalogo/pessoal9-a.png" alt="Opção de tiragem pessoal 9-a">
                         <img src="./images/catalogo/pessoal9-b.png" alt="Opção de tiragem pessoal 9-b">
@@ -223,25 +228,25 @@
                         <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
                     </a>
                 </div>
-                <div class="gallery-image-single">
+                <div class="gallery-item gallery-image-single">
                     <img src="./images/catalogo/pessoal10.png" alt="Opção de tiragem pessoal 10">
                     <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20Amor-próprio" target="_blank" class="gallery-book-button">
                         <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
                     </a>
                 </div>
-                <div class="gallery-image-single">
+                <div class="gallery-item gallery-image-single">
                     <img src="./images/catalogo/pessoal11.png" alt="Opção de tiragem pessoal 11">
                     <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20Sua%20personalidade" target="_blank" class="gallery-book-button">
                         <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
                     </a>
                 </div>
-                <div class="gallery-image-single">
+                <div class="gallery-item gallery-image-single">
                     <img src="./images/catalogo/pessoal12.png" alt="Opção de tiragem pessoal 12">
                     <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20Jogo%20de%20Perséfone" target="_blank" class="gallery-book-button">
                         <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
                     </a>
                 </div>
-                <div class="gallery-image-single">
+                <div class="gallery-item gallery-image-single">
                     <img src="./images/catalogo/pessoal13.png" alt="Opção de tiragem pessoal 13">
                     <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20Entenda%20seu%20pet" target="_blank" class="gallery-book-button">
                         <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
@@ -253,72 +258,77 @@
     </div>
 
     <!-- Modal/Gallery para Leitura de Relacionamentos -->
-    <div id="relacionamentos-modal" class="modal">
-        <span class="close-modal">&times;</span>
+    <div id="relacionamentos-modal" class="modal gallery-modal" role="dialog" aria-modal="true" aria-labelledby="relacionamentos-modal-title">
         <div class="gallery-content">
-            <h2>Opções de Tiragem - Relacionamentos</h2>
+            <div class="gallery-header">
+                <button type="button" class="close-modal gallery-close" aria-label="Fechar"><i class="fas fa-xmark"></i></button>
+                <span class="hero-eyebrow"><i class="fas fa-moon"></i> Opções de Tiragem</span>
+                <h2 id="relacionamentos-modal-title">Relacionamentos</h2>
+                <div class="hero-divider" aria-hidden="true"><span>✦</span></div>
+                <p class="gallery-hint"><i class="fas fa-magnifying-glass-plus"></i> Toque na imagem para ampliar</p>
+            </div>
             <div class="gallery-grid">
-                <div class="gallery-image-single">
+                <div class="gallery-item gallery-image-single">
                     <img src="./images/catalogo/relacionamento1.png" alt="Opção de tiragem para relacionamentos 1">
                     <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20O%20que%20sente%20por%20mim%3F" target="_blank" class="gallery-book-button">
                         <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
                     </a>
                 </div>
-                <div class="gallery-image-single">
+                <div class="gallery-item gallery-image-single">
                 <img src="./images/catalogo/relacionamento2.png" alt="Opção de tiragem para relacionamentos 2">
                 <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20Reconciliação" target="_blank" class="gallery-book-button">
                     <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
                 </a>
             </div>
-            <div class="gallery-image-single">
+            <div class="gallery-item gallery-image-single">
                 <img src="./images/catalogo/relacionamento3.png" alt="Opção de tiragem para relacionamentos 3">
                 <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20Sua%20vida%20amorosa" target="_blank" class="gallery-book-button">
                     <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
                 </a>
             </div>
-            <div class="gallery-image-single">
+            <div class="gallery-item gallery-image-single">
                 <img src="./images/catalogo/relacionamento4.png" alt="Opção de tiragem para relacionamentos 4">
                 <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20Seu%20relacionamento" target="_blank" class="gallery-book-button">
                     <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
                 </a>
             </div>
-            <div class="gallery-image-single">
+            <div class="gallery-item gallery-image-single">
                 <img src="./images/catalogo/relacionamento5.png" alt="Opção de tiragem para relacionamentos 5">
                 <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20Taça%20do%20amor" target="_blank" class="gallery-book-button">
                     <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
                 </a>
             </div>
-            <div class="gallery-image-single">
+            <div class="gallery-item gallery-image-single">
                 <img src="./images/catalogo/relacionamento6.png" alt="Opção de tiragem para relacionamentos 6">
                 <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20Templo%20de%20Afrodite" target="_blank" class="gallery-book-button">
                     <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
                 </a>
             </div>
-            <div class="gallery-image-single">
+            <div class="gallery-item gallery-image-single">
                 <img src="./images/catalogo/relacionamento7.png" alt="Opção de tiragem para relacionamentos 7">
                 <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20Triângulo%20amoroso" target="_blank" class="gallery-book-button">
                     <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
                 </a>
             </div>
-            <div class="gallery-image-single">
+            <div class="gallery-item gallery-image-single">
                 <img src="./images/catalogo/relacionamento8.png" alt="Opção de tiragem para relacionamentos 8">
                 <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20Avalie%20uma%20possível%20relação" target="_blank" class="gallery-book-button">
                     <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
                 </a>
             </div>
-            <div class="gallery-image-single">
+            <div class="gallery-item gallery-image-single">
                 <img src="./images/catalogo/relacionamento9.png" alt="Opção de tiragem para relacionamentos 9">
                 <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20Almas%20gemêas%201" target="_blank" class="gallery-book-button">
                     <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
                 </a>
             </div>
-            <div class="gallery-image-single">
+            <div class="gallery-item gallery-image-single">
                 <img src="./images/catalogo/relacionamento10.png" alt="Opção de tiragem para relacionamentos 10">
                 <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20Almas%20gemêas%202" target="_blank" class="gallery-book-button">
                     <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
                 </a>
             </div>
-            <div class="gallery-image-single">
+            <div class="gallery-item gallery-image-single">
                 <img src="./images/catalogo/relacionamento11.png" alt="Opção de tiragem para relacionamentos 11">
                 <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20Análise%20da%20relação" target="_blank" class="gallery-book-button">
                     <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
@@ -329,30 +339,35 @@
     </div>
 
     <!-- Modal/Gallery para Tomada de Decisão -->
-    <div id="decisao-modal" class="modal">
-        <span class="close-modal">&times;</span>
+    <div id="decisao-modal" class="modal gallery-modal" role="dialog" aria-modal="true" aria-labelledby="decisao-modal-title">
         <div class="gallery-content">
-            <h2>Opções de Tiragem - Tomada de Decisão</h2>
+            <div class="gallery-header">
+                <button type="button" class="close-modal gallery-close" aria-label="Fechar"><i class="fas fa-xmark"></i></button>
+                <span class="hero-eyebrow"><i class="fas fa-moon"></i> Opções de Tiragem</span>
+                <h2 id="decisao-modal-title">Tomada de Decisão</h2>
+                <div class="hero-divider" aria-hidden="true"><span>✦</span></div>
+                <p class="gallery-hint"><i class="fas fa-magnifying-glass-plus"></i> Toque na imagem para ampliar</p>
+            </div>
             <div class="gallery-grid">
-                <div class="gallery-image-single">
+                <div class="gallery-item gallery-image-single">
                     <img src="./images/catalogo/decisao1.png" alt="Opção de tiragem para decisão 1">
                     <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20Bifurcação" target="_blank" class="gallery-book-button">
                         <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
                     </a>
                 </div>
-                <div class="gallery-image-single">
+                <div class="gallery-item gallery-image-single">
                 <img src="./images/catalogo/decisao2.png" alt="Opção de tiragem para decisão 2">
                 <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20Tomada%20de%20Decis%C3%A3o%20-%20ficar%20ou%20partir%3F" target="_blank" class="gallery-book-button">
                     <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
                 </a>
             </div>
-            <div class="gallery-image-single">
+            <div class="gallery-item gallery-image-single">
                 <img src="./images/catalogo/decisao3.png" alt="Opção de tiragem para decisão 3">
                 <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20Análise%20de%20caminhos" target="_blank" class="gallery-book-button">
                     <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
                 </a>
             </div>
-            <div class="gallery-image-single">
+            <div class="gallery-item gallery-image-single">
                 <img src="./images/catalogo/decisao4.png" alt="Opção de tiragem para decisão 4">
                 <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20Pentagrama" target="_blank" class="gallery-book-button">
                     <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
@@ -363,42 +378,47 @@
     </div>
 
     <!-- Modal/Gallery para Vida Profissional -->
-    <div id="profissional-modal" class="modal">
-        <span class="close-modal">&times;</span>
+    <div id="profissional-modal" class="modal gallery-modal" role="dialog" aria-modal="true" aria-labelledby="profissional-modal-title">
         <div class="gallery-content">
-            <h2>Opções de Tiragem - Vida Profissional</h2>
+            <div class="gallery-header">
+                <button type="button" class="close-modal gallery-close" aria-label="Fechar"><i class="fas fa-xmark"></i></button>
+                <span class="hero-eyebrow"><i class="fas fa-moon"></i> Opções de Tiragem</span>
+                <h2 id="profissional-modal-title">Vida Profissional</h2>
+                <div class="hero-divider" aria-hidden="true"><span>✦</span></div>
+                <p class="gallery-hint"><i class="fas fa-magnifying-glass-plus"></i> Toque na imagem para ampliar</p>
+            </div>
             <div class="gallery-grid">
-                <div class="gallery-image-single">
+                <div class="gallery-item gallery-image-single">
                     <img src="./images/catalogo/profissional1.png" alt="Opção de tiragem profissional 1">
                     <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20Trabalho" target="_blank" class="gallery-book-button">
                         <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
                     </a>
                 </div>
-                <div class="gallery-image-single">
+                <div class="gallery-item gallery-image-single">
                 <img src="./images/catalogo/profissional2.png" alt="Opção de tiragem profissional 2">
                 <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20Alcance%20seus%20objetivos" target="_blank" class="gallery-book-button">
                     <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
                 </a>
             </div>
-            <div class="gallery-image-single">
+            <div class="gallery-item gallery-image-single">
                 <img src="./images/catalogo/profissional3.png" alt="Opção de tiragem profissional 3">
                 <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20Como%20você%20é%20no%20trabalho" target="_blank" class="gallery-book-button">
                     <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
                 </a>
             </div>
-            <div class="gallery-image-single">
+            <div class="gallery-item gallery-image-single">
                 <img src="./images/catalogo/profissional4.png" alt="Opção de tiragem profissional 4">
                 <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20Financeiro" target="_blank" class="gallery-book-button">
                     <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
                 </a>
             </div>
-            <div class="gallery-image-single">
+            <div class="gallery-item gallery-image-single">
                 <img src="./images/catalogo/profissional5.png" alt="Opção de tiragem profissional 5">
                 <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20Superando%20situação%20atual" target="_blank" class="gallery-book-button">
                     <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
                 </a>
             </div>
-            <div class="gallery-image-single">
+            <div class="gallery-item gallery-image-single">
                 <img src="./images/catalogo/profissional6.png" alt="Opção de tiragem profissional 6">
                 <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20Analisando%20sua%20questão" target="_blank" class="gallery-book-button">
                     <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
@@ -409,60 +429,65 @@
     </div>
 
     <!-- Modal/Gallery para Jornada Espiritual -->
-    <div id="espiritual-modal" class="modal">
-        <span class="close-modal">&times;</span>
+    <div id="espiritual-modal" class="modal gallery-modal" role="dialog" aria-modal="true" aria-labelledby="espiritual-modal-title">
         <div class="gallery-content">
-            <h2>Opções de Tiragem - Jornada Espiritual</h2>
+            <div class="gallery-header">
+                <button type="button" class="close-modal gallery-close" aria-label="Fechar"><i class="fas fa-xmark"></i></button>
+                <span class="hero-eyebrow"><i class="fas fa-moon"></i> Opções de Tiragem</span>
+                <h2 id="espiritual-modal-title">Jornada Espiritual</h2>
+                <div class="hero-divider" aria-hidden="true"><span>✦</span></div>
+                <p class="gallery-hint"><i class="fas fa-magnifying-glass-plus"></i> Toque na imagem para ampliar</p>
+            </div>
             <div class="gallery-grid">
-                <div class="gallery-image-single">
+                <div class="gallery-item gallery-image-single">
                     <img src="./images/catalogo/espiritual1.png" alt="Opção de tiragem espiritual 1">
                     <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20Fale%20com%20seu%20futuro%20eu" target="_blank" class="gallery-book-button">
                         <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
                     </a>
                 </div>
-                <div class="gallery-image-single">
+                <div class="gallery-item gallery-image-single">
                 <img src="./images/catalogo/espiritual2.png" alt="Opção de tiragem espiritual 2">
                 <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20Sua%20vida%20passada" target="_blank" class="gallery-book-button">
                     <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
                 </a>
             </div>
-            <div class="gallery-image-single">
+            <div class="gallery-item gallery-image-single">
                 <img src="./images/catalogo/espiritual3.png" alt="Opção de tiragem espiritual 3">
                 <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20Interpretação%20de%20sonhos" target="_blank" class="gallery-book-button">
                     <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
                 </a>
             </div>
-            <div class="gallery-image-single">
+            <div class="gallery-item gallery-image-single">
                 <img src="./images/catalogo/espiritual4.png" alt="Opção de tiragem espiritual 4">
                 <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20Sua%20jornada" target="_blank" class="gallery-book-button">
                     <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
                 </a>
             </div>
-            <div class="gallery-image-single">
+            <div class="gallery-item gallery-image-single">
                 <img src="./images/catalogo/espiritual5.png" alt="Opção de tiragem espiritual 5">
                 <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20Seu%20aprendizado" target="_blank" class="gallery-book-button">
                     <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
                 </a>
             </div>
-            <div class="gallery-image-single">
+            <div class="gallery-item gallery-image-single">
                 <img src="./images/catalogo/espiritual6.png" alt="Opção de tiragem espiritual 6">
                 <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20O%20que%20a%20pessoa%20tem%20a%20dizer" target="_blank" class="gallery-book-button">
                     <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
                 </a>
             </div>
-            <div class="gallery-image-single">
+            <div class="gallery-item gallery-image-single">
                 <img src="./images/catalogo/espiritual7.png" alt="Opção de tiragem espiritual 7">
                 <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20Encerramento%20de%20ciclo" target="_blank" class="gallery-book-button">
                     <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
                 </a>
             </div>
-            <div class="gallery-image-single">
+            <div class="gallery-item gallery-image-single">
                 <img src="./images/catalogo/espiritual8.png" alt="Opção de tiragem espiritual 8">
                 <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20Desconfiança" target="_blank" class="gallery-book-button">
                     <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
                 </a>
             </div>
-            <div class="gallery-image-single">
+            <div class="gallery-item gallery-image-single">
                 <img src="./images/catalogo/espiritual9.png" alt="Opção de tiragem espiritual 9">
                 <a href="https://api.whatsapp.com/send?phone=5519986030317&text=Ol%C3%A1%2C%20quero%20agendar%20a%20tiragem%3A%20Quem%20é%20essa%20pessoa%3F" target="_blank" class="gallery-book-button">
                     <i class="fab fa-whatsapp"></i> Agendar esta Tiragem
@@ -474,7 +499,7 @@
 
     <!-- Lightbox para ampliar imagens do catálogo -->
     <div id="image-modal" class="modal modal-lightbox">
-        <span class="close-modal" id="close-image-modal">&times;</span>
+        <button type="button" class="close-modal" id="close-image-modal" aria-label="Fechar imagem"><i class="fas fa-xmark"></i></button>
         <img class="modal-content" id="modal-img" alt="Visualização ampliada da tiragem">
     </div>
 
@@ -512,18 +537,42 @@
             link.addEventListener('click', () => toggleMobileMenu(true));
         });
 
-        // Script para o Modal da Galeria de Serviços
-        const galleryTriggers = document.querySelectorAll('.gallery-trigger');
-        const modals = document.querySelectorAll('.modal');
-        const closeButtons = document.querySelectorAll('.close-modal');
+        // Modais da galeria de tiragens e lightbox de imagem
+        const imageModal = document.getElementById('image-modal');
+        const modalImg = document.getElementById('modal-img');
+        let lastTrigger = null; // Elemento que abriu a galeria, para devolver o foco ao fechar
 
-        galleryTriggers.forEach(trigger => {
+        function isOpen(modal) {
+            return modal.style.display === 'flex';
+        }
+
+        // Trava a rolagem da página enquanto algum modal estiver aberto
+        function updateScrollLock() {
+            const anyOpen = [...document.querySelectorAll('.modal')].some(isOpen);
+            document.body.style.overflow = anyOpen ? 'hidden' : '';
+        }
+
+        function openModal(modal) {
+            modal.style.display = 'flex';
+            updateScrollLock();
+        }
+
+        function closeModal(modal) {
+            modal.style.display = 'none';
+            updateScrollLock();
+            if (modal !== imageModal && lastTrigger) {
+                lastTrigger.focus();
+            }
+        }
+
+        document.querySelectorAll('.gallery-trigger').forEach((trigger) => {
             const openGallery = () => {
-                const galleryId = trigger.getAttribute('data-gallery-id');
-                const galleryModal = document.getElementById(galleryId);
-                if (galleryModal) {
-                    galleryModal.style.display = 'flex';
-                }
+                const galleryModal = document.getElementById(trigger.getAttribute('data-gallery-id'));
+                if (!galleryModal) return;
+                lastTrigger = trigger;
+                openModal(galleryModal);
+                galleryModal.querySelector('.gallery-grid').scrollTop = 0;
+                galleryModal.querySelector('.gallery-close').focus();
             };
             trigger.addEventListener('click', openGallery);
             // Permite abrir a galeria pelo teclado (Enter ou Espaço)
@@ -535,44 +584,36 @@
             });
         });
 
-        closeButtons.forEach(button => {
-            button.addEventListener('click', () => {
-                modals.forEach(modal => modal.style.display = 'none');
-            });
+        // Cada botão de fechar fecha apenas o seu próprio modal
+        document.querySelectorAll('.close-modal').forEach((button) => {
+            button.addEventListener('click', () => closeModal(button.closest('.modal')));
         });
 
         // Fecha o modal se o usuário clicar fora do conteúdo
-        window.addEventListener('click', (event) => {
-            if (event.target.classList.contains('modal')) {
-                event.target.style.display = 'none';
-            }
-        });
-
-        // Lightbox ao clicar nas imagens dentro da galeria
-        const imageModal = document.getElementById('image-modal');
-        const modalImg = document.getElementById('modal-img');
-        const closeImageModal = document.getElementById('close-image-modal');
-
-        document.querySelectorAll('.gallery-image-single img, .gallery-image-pair .image-container img').forEach((img) => {
-            img.addEventListener('click', () => {
-                imageModal.style.display = 'flex';
-                modalImg.src = img.src;
-                modalImg.alt = img.alt;
+        document.querySelectorAll('.modal').forEach((modal) => {
+            modal.addEventListener('click', (event) => {
+                if (event.target === modal) closeModal(modal);
             });
         });
 
-        closeImageModal.addEventListener('click', () => {
-            imageModal.style.display = 'none';
+        // Lightbox ao clicar nas imagens dentro da galeria
+        document.querySelectorAll('.gallery-item img').forEach((img) => {
+            img.addEventListener('click', () => {
+                modalImg.src = img.src;
+                modalImg.alt = img.alt;
+                openModal(imageModal);
+            });
         });
 
+        // Esc fecha primeiro a imagem ampliada, depois a galeria
         document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape') {
-                if (imageModal.style.display === 'flex') {
-                    imageModal.style.display = 'none';
-                } else {
-                    modals.forEach(modal => modal.style.display = 'none');
-                }
+            if (event.key !== 'Escape') return;
+            if (isOpen(imageModal)) {
+                closeModal(imageModal);
+                return;
             }
+            const openGalleryModal = [...document.querySelectorAll('.gallery-modal')].find(isOpen);
+            if (openGalleryModal) closeModal(openGalleryModal);
         });
     </script>
 

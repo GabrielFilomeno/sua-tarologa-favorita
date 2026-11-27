@@ -631,185 +631,272 @@ details p {
 
 /* Estilos do Modal/Lightbox */
 .modal {
-    display: none; /* Oculto por padrão */
+    display: none; /* Oculto por padrão; o JS troca para 'flex' ao abrir */
     position: fixed;
     z-index: 1000;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    overflow: auto;
-    background-color: rgba(20, 10, 35, 0.88); /* Roxo bem escuro, como o menu */
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    /* O display é alterado para 'flex' via JS para centralizar o conteúdo quando ativado */
+    inset: 0;
+    padding: 1rem;
+    box-sizing: border-box;
+    background-color: rgba(20, 10, 35, 0.82); /* Roxo bem escuro, como o menu */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     align-items: center;
     justify-content: center;
-    animation: fadeIn 0.5s;
+    animation: fadeIn 0.3s ease;
 }
 
 .modal-lightbox {
     z-index: 1100;
+    background-color: rgba(14, 7, 24, 0.92);
 }
 
+/* Imagem ampliada: cabe sempre inteira na tela */
 .modal-content {
-    margin: auto;
     display: block;
-    width: 80%;
-    max-width: 700px;
-    animation: zoomIn 0.5s;
-    border-radius: 25px; /* Adiciona bordas arredondadas */
+    max-width: min(1000px, 100%);
+    max-height: 88vh;
+    width: auto;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    animation: zoomIn 0.35s ease;
 }
 
-/* Estilos do Modal de Galeria */
+/* Botão de fechar (usado no lightbox; na galeria ele fica no cabeçalho) */
+.close-modal {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1001;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: #fff;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.close-modal:hover,
+.close-modal:focus-visible {
+    background: rgba(255, 255, 255, 0.28);
+    transform: rotate(90deg);
+}
+
+/* Janela da galeria de tiragens */
 .gallery-content {
-    background-color: #f4f0f8;
-    padding: 2rem;
-    border-radius: 20px;
-    border-top: 4px solid #8c53c6;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
-    width: 90%;
-    max-width: 900px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 920px;
     max-height: 90vh;
-    overflow-x: hidden; /* Impede a rolagem horizontal dentro do modal */
-    overflow-y: auto;
+    background-color: #f4f0f8;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.45);
+    animation: zoomIn 0.35s ease;
+}
+
+/* Cabeçalho da galeria no mesmo estilo do hero */
+.gallery-header {
+    position: relative;
+    flex-shrink: 0;
     text-align: center;
-    animation: zoomIn 0.5s;
+    color: #fff;
+    padding: 1.4rem 4rem 1.2rem;
+    background: linear-gradient(135deg, #2d1844 0%, #5c258d 45%, #4389a2 80%, #8c53c6 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
-.gallery-content h2 {
+.gallery-header .hero-eyebrow {
+    margin-bottom: 0.45rem;
+}
+
+.gallery-header h2 {
     font-family: 'Cinzel', serif;
-    color: #5c258d;
-    font-size: 1.6rem;
-    line-height: 1.3;
-    margin-top: 0;
+    font-size: 1.75rem;
+    line-height: 1.2;
+    letter-spacing: 0.03em;
+    margin: 0;
+    text-shadow: 0 4px 18px rgba(20, 10, 35, 0.42);
 }
 
+.gallery-header .hero-divider {
+    margin: 0.45rem 0 0.35rem;
+}
+
+.gallery-hint {
+    margin: 0;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.gallery-hint i {
+    margin-right: 0.3rem;
+}
+
+.gallery-header .gallery-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+}
+
+/* Lista de tiragens: rola por dentro, o cabeçalho fica fixo */
 .gallery-grid {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     display: grid;
-    grid-template-columns: 1fr; /* Uma coluna por padrão */
-    gap: 2rem; /* Espaçamento entre os itens */
-    margin-top: 2rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: 1.25rem;
+    padding: 1.5rem;
+    align-items: start;
 }
 
-/* Estilo para os pares de imagens */
-.gallery-image-pair, .gallery-image-single {
-    position: relative; /* Necessário para o pseudo-elemento */
-    border: 2px dashed #c8a2c8; /* Borda lilás para agrupar */
-    padding: 2.5rem 1.5rem 1.5rem 1.5rem; /* Espaço interno, com mais espaço no topo */
-    margin-top: 1rem; /* Espaço para o texto acima */
-    border-radius: 20px;
-    display: flex; /* Adicionado para alinhar o botão */
-    flex-direction: column; /* Adicionado para alinhar o botão */
+/* Card de cada tiragem */
+.gallery-item {
+    position: relative;
+    background-color: #fff;
+    border: 1px solid #ece3f5;
+    border-radius: 18px;
+    padding: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    box-shadow: 0 6px 20px rgba(92, 37, 141, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-/* Adiciona o texto "Tiragem Complementar" acima do par */
+.gallery-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(92, 37, 141, 0.16);
+}
+
+/* Tiragens complementares (duas imagens) ocupam a linha inteira */
+.gallery-image-pair {
+    grid-column: 1 / -1;
+}
+
 .gallery-image-pair > .image-container {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
-}
-.gallery-image-pair::before {
-    content: 'Tiragem Complementar';
-    position: absolute;
-    top: -12px;
-    left: 50%;
-    transform: translateX(-50%);
-    background-color: #f4f0f8; /* Cor de fundo do modal para criar um recorte na borda */
-    color: #8c53c6;
-    padding: 0 10px;
-    font-weight: 600;
-    font-size: 0.9rem;
-    white-space: nowrap;
+    gap: 0.85rem;
 }
 
-/* Adiciona o texto "Tiragem Única" acima da imagem individual */
+/* Etiqueta do tipo de tiragem */
+.gallery-item::before {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #5c258d;
+    background-color: #f1e8fa;
+    border: 1px solid #e2d2f2;
+}
+
 .gallery-image-single::before {
-    content: 'Tiragem Única';
-    position: absolute;
-    top: -12px;
-    left: 50%;
-    transform: translateX(-50%);
-    background-color: #f4f0f8; /* Cor de fundo do modal para criar um recorte na borda */
-    color: #8c53c6;
-    padding: 0 10px;
-    font-weight: 600;
-    font-size: 0.9rem;
+    content: '✦ Tiragem única';
 }
 
-/* Estilo geral para todas as imagens na galeria (individuais e em pares) */
-.gallery-image-single img, .gallery-image-pair .image-container img {
+.gallery-image-pair::before {
+    content: '✦✦ Tiragem complementar';
+}
+
+/* Imagens das tiragens */
+.gallery-item img {
+    display: block;
     width: 100%;
-    height: auto; /* Altura automática para manter a proporção */
-    object-fit: cover; /* Garante que a imagem cubra a área sem distorcer */
-    border-radius: 10px; /* Adiciona cantos arredondados */
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Adiciona uma sombra sutil */
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    cursor: pointer;
-    max-width: 100%; /* Garante que a imagem não ultrapasse o container */
+    height: auto;
+    border-radius: 12px;
+    cursor: zoom-in;
+    transition: filter 0.25s ease;
 }
 
-
-/* Efeito de hover para todas as imagens */
-.gallery-image-single img:hover, .gallery-image-pair .image-container img:hover {
-    transform: scale(1.05); /* Efeito de zoom ao passar o mouse */
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+.gallery-item img:hover {
+    filter: brightness(1.05) saturate(1.05);
 }
 
-/* Estilo do botão de agendamento na galeria */
+/* Botão de agendamento na galeria */
 .gallery-book-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.75rem;
+    gap: 0.6rem;
     background-color: #25D366;
     color: #fff;
-    padding: 0.8rem 1.5rem;
-    border-radius: 50px;
+    padding: 0.7rem 1.25rem;
+    border-radius: 999px;
     text-decoration: none;
-    font-weight: 700;
-    margin-top: 1.5rem; /* Espaço entre a imagem e o botão */
-    transition: transform 0.3s ease, background-color 0.3s ease;
+    font-weight: 600;
+    box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3);
+    transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .gallery-book-button:hover {
     background-color: #1da851;
-    transform: scale(1.05);
-}
-
-.close-modal {
-    position: fixed; /* Alterado de 'absolute' para 'fixed' */
-    top: 20px;
-    right: 20px;
-    color: #4b3f5c; /* Cor roxa escura para o 'x' */
-    background-color: #fff; /* Fundo branco para o botão */
-    font-size: 2rem;
-    font-weight: bold;
-    transition: all 0.3s ease;
-    cursor: pointer;
-    border-radius: 50%; /* Deixa o botão redondo */
-    width: 45px; /* Largura do botão */
-    height: 45px; /* Altura do botão */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    line-height: 1; /* Garante alinhamento vertical do 'x' */
-    z-index: 1001; /* Garante que o botão fique acima do conteúdo da galeria */
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-}
-
-.close-modal:hover,
-.close-modal:focus {
-    background-color: #e6dcf0; /* Fundo lilás claro no hover */
-    color: #4b3f5c;
-    transform: scale(1.1);
-    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(37, 211, 102, 0.4);
+    transform: translateY(-2px);
 }
 
 /* Responsividade do Modal */
 @media (max-width: 700px) {
-    .modal-content {
-        width: 95%;
+    .modal {
+        padding: 0.6rem;
+    }
+
+    .gallery-content {
+        max-height: 94vh;
+        border-radius: 20px;
+    }
+
+    .gallery-header {
+        padding: 1.1rem 3.5rem 1rem;
+    }
+
+    .gallery-header .hero-eyebrow {
+        font-size: 0.65rem;
+    }
+
+    .gallery-header h2 {
+        font-size: 1.3rem;
+    }
+
+    .gallery-header .gallery-close {
+        top: 0.75rem;
+        right: 0.75rem;
+        width: 38px;
+        height: 38px;
+    }
+
+    .gallery-grid {
+        padding: 1rem;
+        gap: 1rem;
+    }
+
+    /* Imagens complementares uma embaixo da outra no celular */
+    .gallery-image-pair > .image-container {
+        grid-template-columns: 1fr;
+    }
+
+    .close-modal {
+        top: 12px;
+        right: 12px;
     }
 }
 
@@ -983,7 +1070,6 @@ summary:focus-visible,
 .gallery-trigger:focus-visible {
     outline: 3px solid #a974db;
     outline-offset: 3px;
-    border-radius: 8px;
 }
 
 /* Respeita quem prefere menos animação */
@@ -1106,23 +1192,5 @@ summary:focus-visible,
 
     .card h2 {
         font-size: 1.45rem;
-    }
-
-    .gallery-content h2 {
-        font-size: 1.25rem;
-    }
-
-    /* Ajustes para a galeria no mobile */
-    .gallery-content {
-        padding: 1rem; /* Diminui o padding do modal */
-    }
-
-    .gallery-image-pair, .gallery-image-single {
-        padding: 1.5rem 0.75rem 1rem; /* Mantém espaço no topo para o rótulo da tiragem */
-    }
-
-    /* Faz as imagens complementares ficarem uma embaixo da outra no mobile */
-    .gallery-image-pair > .image-container {
-        grid-template-columns: 1fr;
     }
 }
