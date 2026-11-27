@@ -8,6 +8,11 @@ html {
 body {
     font-family: 'Lora', serif;
     background-color: #f4f0f8; /* Lilás bem clarinho */
+    /* Brilhos suaves que ecoam as cores do hero */
+    background-image:
+        radial-gradient(circle at 0% 30%, rgba(200, 162, 200, 0.22), transparent 40%),
+        radial-gradient(circle at 100% 70%, rgba(114, 203, 214, 0.14), transparent 40%);
+    background-attachment: fixed;
     color: #4b3f5c; /* Roxo escuro para texto */
     margin: 0;
     padding: 0;
@@ -163,24 +168,53 @@ main {
 
 /* Estilo dos Cards */
 .card {
+    position: relative;
     background-color: #ffffff;
-    border-radius: 15px;
-    padding: 2rem;
+    border-radius: 20px;
+    padding: 2.25rem 2rem 2rem;
     margin-bottom: 2rem;
-    box-shadow: 0 8px 25px rgba(140, 93, 184, 0.15);
-    border-left: 5px solid #c8a2c8; /* Borda lilás */
+    border: 1px solid #ece3f5;
+    box-shadow: 0 10px 30px rgba(92, 37, 141, 0.1);
+    overflow: hidden;
     transition: opacity 0.8s ease-out, transform 0.6s ease-out;
+}
+
+/* Faixa no topo do card com o mesmo degradê do hero */
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #5c258d, #8c53c6, #4389a2, #c8a2c8);
 }
 
 .card h2 {
     font-family: 'Cinzel', serif;
-    color: #8c53c6; /* Lilás mais forte */
-    font-size: 2rem;
+    color: #5c258d;
+    font-size: 1.85rem;
+    line-height: 1.25;
+    letter-spacing: 0.02em;
     margin-top: 0;
-    border-bottom: 2px solid #e6dcf0;
     text-align: center;
-    padding-bottom: 0.5rem;
     margin-bottom: 1.5rem;
+}
+
+/* Divisor ✦ abaixo dos títulos, no mesmo estilo do hero */
+.card h2::after {
+    content: '✦';
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    width: 150px;
+    margin: 0.55rem auto 0;
+    font-size: 0.8rem;
+    color: #a974db;
+    background:
+        linear-gradient(90deg, transparent, #d9c6ec) left center / 60px 1px no-repeat,
+        linear-gradient(90deg, #d9c6ec, transparent) right center / 60px 1px no-repeat;
 }
 
 /* Links de Contato */
@@ -222,10 +256,9 @@ main {
 
 /* Informações de Pagamento */
 .payment-banner {
-    background-color: #f4f0f8;
+    background-color: #f8f4fc;
     border: 1px solid #e6dcf0;
-    border-left: 4px solid #8c53c6;
-    border-radius: 12px;
+    border-radius: 16px;
     padding: 0.9rem 1.25rem;
     margin-bottom: 1.5rem;
     display: flex;
@@ -336,7 +369,7 @@ footer {
 
 .service-card {
     background: #fff;
-    border-radius: 15px;
+    border-radius: 18px;
     border: 1px solid #ece3f5;
     overflow: hidden; /* Garante que a imagem não ultrapasse as bordas arredondadas */
     box-shadow: 0 8px 25px rgba(140, 93, 184, 0.1);
@@ -359,9 +392,10 @@ footer {
 
 .service-card h3 {
     font-family: 'Cinzel', serif;
-    color: #8c53c6;
-    font-size: 1.5rem;
-    margin: 1.5rem 0 0.5rem 0;
+    color: #5c258d;
+    font-size: 1.35rem;
+    letter-spacing: 0.02em;
+    margin: 1.4rem 1rem 0.5rem;
 }
 
 .service-card .service-description {
@@ -372,30 +406,39 @@ footer {
     margin-bottom: 1.5rem; /* Espaço entre a descrição e o botão */
 }
 
+/* Botão em pílula, no mesmo estilo do "Agendar Consulta" do menu */
 .service-card .service-cta {
-    background-color: #8c53c6;
+    background: linear-gradient(135deg, #8c53c6, #a974db);
     color: #fff;
     text-decoration: none;
-    padding: 1rem;
-    font-weight: 700;
+    padding: 0.75rem 1.5rem;
+    margin: 0 1.5rem 1.5rem;
+    border-radius: 999px;
+    font-weight: 600;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    transition: background-color 0.3s ease;
+    box-shadow: 0 4px 14px rgba(140, 83, 198, 0.35);
+    transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
 }
 
-.service-card .service-cta:hover {
-    background-color: #6a3a9c; /* Tom de lilás mais escuro no hover */
+.service-card .service-cta:hover,
+.gallery-trigger:hover .service-cta {
+    background: linear-gradient(135deg, #9a62d4, #b989e6);
+    box-shadow: 0 6px 18px rgba(169, 116, 219, 0.5);
+    transform: translateY(-2px);
 }
 
 /* Estilo para o botão de CTA do WhatsApp nos cards de serviço */
-.service-cta.whatsapp-cta {
-    background-color: #25D366;
+.service-card .service-cta.whatsapp-cta {
+    background: #25D366;
+    box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3);
 }
 
-.service-cta.whatsapp-cta:hover {
-    background-color: #1da851;
+.service-card .service-cta.whatsapp-cta:hover {
+    background: #1da851;
+    box-shadow: 0 6px 18px rgba(37, 211, 102, 0.4);
 }
 
 /* Estilo para o card que abre a galeria */
@@ -540,13 +583,13 @@ details p {
 }
 
 .testimonial-item {
-    background-color: #f4f0f8; /* Mesmo lilás clarinho do fundo */
+    background-color: #f8f4fc;
     border-radius: 20px;
     padding: 0.55rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    border-left: 4px solid #8c53c6; /* Lilás mais forte */
+    border: 1px solid #ece3f5;
     box-shadow: 0 4px 15px rgba(140, 93, 184, 0.08);
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
@@ -596,7 +639,9 @@ details p {
     width: 100%;
     height: 100%;
     overflow: auto;
-    background-color: rgba(0, 0, 0, 0.9);
+    background-color: rgba(20, 10, 35, 0.88); /* Roxo bem escuro, como o menu */
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
     /* O display é alterado para 'flex' via JS para centralizar o conteúdo quando ativado */
     align-items: center;
     justify-content: center;
@@ -620,7 +665,9 @@ details p {
 .gallery-content {
     background-color: #f4f0f8;
     padding: 2rem;
-    border-radius: 15px;
+    border-radius: 20px;
+    border-top: 4px solid #8c53c6;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
     width: 90%;
     max-width: 900px;
     max-height: 90vh;
@@ -632,7 +679,9 @@ details p {
 
 .gallery-content h2 {
     font-family: 'Cinzel', serif;
-    color: #8c53c6;
+    color: #5c258d;
+    font-size: 1.6rem;
+    line-height: 1.3;
     margin-top: 0;
 }
 
@@ -923,8 +972,35 @@ details p {
 }
 
 @keyframes zoomIn {
-    from { transform: scale(0.5); }
-    to { transform: scale(1); }
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Foco visível para navegação por teclado */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+.gallery-trigger:focus-visible {
+    outline: 3px solid #a974db;
+    outline-offset: 3px;
+    border-radius: 8px;
+}
+
+/* Respeita quem prefere menos animação */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .hidden {
+        opacity: 1;
+        transform: none;
+    }
 }
 
 /* Responsividade para o menu de navegação */
@@ -1021,6 +1097,19 @@ details p {
 
     .hero-content .slogan {
         font-size: 1.05rem;
+    }
+
+    /* Títulos das seções menores que o título do hero no celular */
+    .card {
+        padding: 1.85rem 1.25rem 1.5rem;
+    }
+
+    .card h2 {
+        font-size: 1.45rem;
+    }
+
+    .gallery-content h2 {
+        font-size: 1.25rem;
     }
 
     /* Ajustes para a galeria no mobile */

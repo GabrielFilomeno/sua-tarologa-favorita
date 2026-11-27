@@ -89,7 +89,7 @@
                 </div>
 
                 <!-- Card de Serviço 1 -->
-                <div class="service-card gallery-trigger" data-gallery-id="pessoal-modal">
+                <div class="service-card gallery-trigger" data-gallery-id="pessoal-modal" role="button" tabindex="0">
                     <img src="./images/catalogo/1.png" alt="Imagem representando uma leitura de tarô pessoal">
                     <h3>Sua Vida Pessoal</h3>
                     <p class="service-description">Uma análise sobre sua vida pessoal. Ideal para um panorama geral e autoconhecimento.</p>
@@ -97,7 +97,7 @@
                 </div>
 
                 <!-- Card de Serviço 2 -->
-                <div class="service-card gallery-trigger" data-gallery-id="relacionamentos-modal">
+                <div class="service-card gallery-trigger" data-gallery-id="relacionamentos-modal" role="button" tabindex="0">
                     <img src="./images/catalogo/1.png" alt="Imagem representando uma leitura de tarô sobre amor">
                     <h3>Relacionamentos</h3>
                     <p class="service-description">Focada em questões amorosas, para qualquer status de relacionamento romântico. Entenda a dinâmica, os desafios e os caminhos para a harmonia.</p>
@@ -105,7 +105,7 @@
                 </div>
 
                 <!-- Card de Serviço 3 -->
-                <div class="service-card gallery-trigger" data-gallery-id="decisao-modal">
+                <div class="service-card gallery-trigger" data-gallery-id="decisao-modal" role="button" tabindex="0">
                     <img src="./images/catalogo/1.png" alt="Imagem representando uma leitura sobre tomada de decisão">
                     <h3>Tomada de Decisão</h3>
                     <p class="service-description">Receba clareza e orientação para fazer escolhas importantes com mais confiança e segurança.</p>
@@ -113,7 +113,7 @@
                 </div>
 
                 <!-- Card de Serviço 4 -->
-                <div class="service-card gallery-trigger" data-gallery-id="profissional-modal">
+                <div class="service-card gallery-trigger" data-gallery-id="profissional-modal" role="button" tabindex="0">
                     <img src="./images/catalogo/1.png" alt="Imagem representando uma leitura sobre carreira">
                     <h3>Vida Profissional</h3>
                     <p class="service-description">Explore caminhos de carreira, identifique oportunidades e supere desafios no seu ambiente de trabalho.</p>
@@ -121,7 +121,7 @@
                 </div>
 
                 <!-- Card de Serviço 5 -->
-                <div class="service-card gallery-trigger" data-gallery-id="espiritual-modal">
+                <div class="service-card gallery-trigger" data-gallery-id="espiritual-modal" role="button" tabindex="0">
                     <img src="./images/catalogo/1.png" alt="Imagem representando uma leitura sobre espiritualidade">
                     <h3>Jornada Espiritual</h3>
                     <p class="service-description">Conecte-se com sua vida passada, entenda sua missão nesta vida e receba conselhos para sua evolução espiritual.</p>
@@ -518,11 +518,19 @@
         const closeButtons = document.querySelectorAll('.close-modal');
 
         galleryTriggers.forEach(trigger => {
-            trigger.addEventListener('click', () => {
+            const openGallery = () => {
                 const galleryId = trigger.getAttribute('data-gallery-id');
                 const galleryModal = document.getElementById(galleryId);
                 if (galleryModal) {
                     galleryModal.style.display = 'flex';
+                }
+            };
+            trigger.addEventListener('click', openGallery);
+            // Permite abrir a galeria pelo teclado (Enter ou Espaço)
+            trigger.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    openGallery();
                 }
             });
         });
