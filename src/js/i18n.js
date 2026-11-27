@@ -327,8 +327,12 @@
         setLanguage
     };
 
-    document.querySelectorAll('[data-lang-option]').forEach((button) => {
-        button.addEventListener('click', () => setLanguage(button.dataset.langOption, true));
+    // Qualquer clique no seletor alterna o idioma, inclusive no idioma já ativo
+    document.querySelectorAll('.lang-switch').forEach((group) => {
+        group.addEventListener('click', () => {
+            const current = document.documentElement.dataset.lang === 'en' ? 'en' : 'pt';
+            setLanguage(current === 'en' ? 'pt' : 'en', true);
+        });
     });
 
     // O idioma inicial já foi decidido pelo script no <head>
